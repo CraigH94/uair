@@ -21,7 +21,7 @@
     --accent: #7d8d60;
     --accent-text: #b4c398;
     --accent-soft: rgba(174, 189, 146, 0.14);
-    --on-accent: #ffffff;
+    --on-accent: var(--bg);
     --rule: #2d3129;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
     --icon-shadow: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.5));
@@ -225,7 +225,8 @@ kbd {
 }
 
 .button.primary:hover {
-  filter: brightness(1.08);
+  border-color: var(--accent-text);
+  background: var(--accent-text);
 }
 
 /* Page heading */
@@ -439,4 +440,24 @@ details > p {
   .card {
     padding: 20px;
   }
+}
+
+/* Help screenshots */
+
+figure {
+  margin: 16px 0;
+}
+
+figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+
+figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
