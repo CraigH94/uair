@@ -145,6 +145,38 @@ kbd {
   background: var(--accent-soft);
 }
 
+/* The homepages' header holds three links, labelled in the page's language; on a narrow screen they wrap below the
+   brand, and the header stops being sticky so it doesn't cover the page. */
+
+.home-header .wrap {
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  height: auto;
+  min-height: 56px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.home-header .site-nav {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.home-header .site-nav a {
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .home-header {
+    position: static;
+  }
+
+  .home-header .site-nav {
+    justify-content: flex-start;
+    margin-left: -12px;
+  }
+}
+
 /* Hero */
 
 .hero {
@@ -227,6 +259,40 @@ kbd {
 .button.primary:hover {
   border-color: var(--accent-text);
   background: var(--accent-text);
+}
+
+.hero .pronunciation {
+  margin: 24px 0 0;
+}
+
+/* Homepage screenshots and the listing's sections */
+
+.shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.shots figure {
+  margin: 0;
+}
+
+.intro {
+  max-width: 40rem;
+  margin: 0 auto 28px;
+  text-align: center;
+}
+
+.grid .card h2 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+
+.closing {
+  max-width: 40rem;
+  margin: 28px auto 0;
+  text-align: center;
 }
 
 /* Page heading */
@@ -398,9 +464,17 @@ details > p {
   gap: 12px;
 }
 
-.site-footer nav {
+.site-footer nav,
+.footer-links {
   display: flex;
   gap: 20px;
+}
+
+.site-footer .languages {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 4px 16px;
+  margin-top: 16px;
 }
 
 .site-footer a {

@@ -3,92 +3,163 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Uair · Time tracker and timesheet for your Mac</title>
-    <meta name="description" content="A light, local-only time tracker and timesheet for macOS." />
+    <script>
+      ;(() => {
+        const built = ['en', 'de', 'fr', 'es', 'pt-BR', 'pt-PT', 'it', 'nl', 'sv', 'da', 'nb', 'pl']
+        const pageFor = function pageFor(preferred, built) {
+          for (const tag of preferred) {
+            const parts = String(tag).toLowerCase().split(/[-_]/)
+            const language = parts[0] === 'no' ? 'nb' : parts[0]
+            const id = language === 'pt' ? (parts.indexOf('br') > 0 ? 'pt-BR' : 'pt-PT') : language
+            if (built.indexOf(id) >= 0) return id
+          }
+          return 'en'
+        }
+        let page = null
+        try {
+          page = localStorage.getItem('uair-lang')
+        } catch {}
+        if (built.indexOf(page) < 0) page = pageFor(navigator.languages || [navigator.language], built)
+        if (page !== 'en') location.replace(page.toLowerCase() + '/index.html' + location.search + location.hash)
+      })()
+    </script>
+    <title>Uair · Timesheet and time tracker for your Mac</title>
+    <meta name="description" content="Billable hours for freelancers" />
     <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href="https://craigh94.github.io/uair/" />
+    <link rel="alternate" hreflang="en" href="https://craigh94.github.io/uair/" />
+    <link rel="alternate" hreflang="de" href="https://craigh94.github.io/uair/de/" />
+    <link rel="alternate" hreflang="fr" href="https://craigh94.github.io/uair/fr/" />
+    <link rel="alternate" hreflang="es" href="https://craigh94.github.io/uair/es/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://craigh94.github.io/uair/pt-br/" />
+    <link rel="alternate" hreflang="pt-PT" href="https://craigh94.github.io/uair/pt-pt/" />
+    <link rel="alternate" hreflang="it" href="https://craigh94.github.io/uair/it/" />
+    <link rel="alternate" hreflang="nl" href="https://craigh94.github.io/uair/nl/" />
+    <link rel="alternate" hreflang="sv" href="https://craigh94.github.io/uair/sv/" />
+    <link rel="alternate" hreflang="da" href="https://craigh94.github.io/uair/da/" />
+    <link rel="alternate" hreflang="nb" href="https://craigh94.github.io/uair/nb/" />
+    <link rel="alternate" hreflang="pl" href="https://craigh94.github.io/uair/pl/" />
+    <link rel="alternate" hreflang="x-default" href="https://craigh94.github.io/uair/" />
     <link rel="icon" type="image/png" href="images/favicon.png" />
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header class="site-header">
+    <header class="site-header home-header">
       <div class="wrap">
         <a class="brand" href="index.html"><img src="images/favicon.png" alt="" />Uair</a>
-        <nav class="site-nav" aria-label="Site">
-          <a href="help.html">Help</a>
-          <a href="support.html">Support</a>
-        </nav>
-      </div>
-    </header>
-
-    <main>
-      <div class="wrap hero">
-        <img class="hero-icon" src="images/icon-512.png" alt="Uair app icon" />
-        <h1>Uair</h1>
-        <p class="subtitle">Time tracker and timesheet for your Mac</p>
-        <p class="lead">
-          Start a timer, file it under a project, and export a clean timesheet as CSV or Excel when you need one. Your
-          data stays on your Mac: no account, no cloud, no tracking.
-        </p>
-        <ul class="facts">
-          <li>macOS 13 or later</li>
-          <li>Free to try for 14 days</li>
-          <li>One-time unlock, no subscription</li>
-          <li>English, Deutsch, Français</li>
-        </ul>
-        <div class="actions">
-          <a class="button primary" href="support.html">Get support</a>
-          <a class="button" href="privacy.html">Privacy Policy</a>
-        </div>
-      </div>
-
-      <section class="wrap">
-        <div class="grid">
-          <div class="card">
-            <h3>Timers, projects and rates</h3>
-            <p>
-              Start a timer with one click or <kbd>⌘N</kbd>. File it under a project and a process, with their own
-              numbers and hourly rates.
-            </p>
-          </div>
-          <div class="card">
-            <h3>List and calendar</h3>
-            <p>See your time day by day, or as a calendar. Correct any session, and undo with <kbd>⌘Z</kbd>.</p>
-          </div>
-          <div class="card">
-            <h3>Menu bar and mini timer</h3>
-            <p>The running time sits in the menu bar, or in a small mini timer that stays above your other windows.</p>
-          </div>
-          <div class="card">
-            <h3>Search</h3>
-            <p>
-              Press <kbd>⌘K</kbd> to find any project, process or timer by name or number, and start it with Return.
-            </p>
-          </div>
-          <div class="card">
-            <h3>Import and export</h3>
-            <p>
-              Bring in your project list from Excel or CSV. Export a timesheet with rates, amounts and rounding if you
-              want it.
-            </p>
-          </div>
-          <div class="card">
-            <h3>Private by design</h3>
-            <p>Everything stays on your Mac. Uair has no account, no analytics and no network access at all.</p>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="wrap">
-        <span>© 2026 Uair</span>
-        <nav aria-label="Footer">
+        <nav class="site-nav">
           <a href="help.html">Help</a>
           <a href="support.html">Support</a>
           <a href="privacy.html">Privacy Policy</a>
         </nav>
       </div>
+    </header>
+    <main>
+      <div class="wrap hero">
+        <img class="hero-icon" src="images/icon-512.png" alt="" />
+        <h1>Uair</h1>
+        <p class="subtitle">Timesheet &amp; Time Tracker</p>
+        <p class="lead">
+          Turn tracked hours into a timesheet your client can check: a PDF for them, an Excel workbook for you. Free for
+          14 days, then pay once. No subscription, no sign-up.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="https://apps.apple.com/app/id6817357562">Download on the Mac App Store</a>
+        </div>
+        <ul class="facts">
+          <li>macOS 13 or later</li>
+          <li>Free to try for 14 days</li>
+          <li>Pay once, no subscription</li>
+          <li>12 languages</li>
+        </ul>
+        <p class="note pronunciation">Uair is said OW-er, like hour, which is what it means in Scottish Gaelic.</p>
+      </div>
+      <section class="wrap">
+        <p class="intro">
+          Track every billable hour on your Mac and turn it into a timesheet your client can check: a PDF to attach to
+          your invoice, and an Excel workbook that shows how each total was reached.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <h2>Use the project list you already have</h2>
+            <p>
+              Import project names, codes and hourly rates from Excel or CSV. Match the columns and preview the changes
+              before saving. Track billable and non-billable work side by side. When your rate changes, set the date it
+              takes effect so earlier work keeps its original rate.
+            </p>
+          </div>
+          <div class="card">
+            <h2>Keep up when work switches</h2>
+            <p>
+              Start a timer from the menu bar or pin the timers you use most to the floating mini timer. Forgot to start
+              after a call? Add the missing time directly in the calendar. Drag a session to move it or adjust its edges
+              to correct the hours.
+            </p>
+          </div>
+          <div class="card">
+            <h2>Send just the hours your client needs</h2>
+            <p>
+              Choose the projects and dates to include. Give your client a daily breakdown or list each work session
+              with its description. The PDF opens with a summary of hours and amounts. The Excel workbook includes
+              project totals and a day-by-day breakdown. You can also export CSV or copy the rows to paste into a
+              spreadsheet.
+            </p>
+          </div>
+          <div class="card">
+            <h2>Your timesheets stay on your Mac</h2>
+            <p>
+              Uair works offline, requires no Uair account and collects no analytics. It keeps daily backups on your
+              Mac.
+            </p>
+          </div>
+          <div class="card">
+            <h2>Try it on a real project</h2>
+            <p>
+              Record and export time free for 14 days. The trial ends without a charge. A one-time purchase lets you
+              keep recording. No subscription. If you decide against buying, you can still view and export the hours
+              you’ve logged.
+            </p>
+          </div>
+        </div>
+        <p class="note closing">
+          Available in English, German, French, Spanish, Brazilian Portuguese, European Portuguese, Italian, Dutch,
+          Swedish, Danish, Norwegian Bokmål and Polish.
+        </p>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© 2026 Uair</span>
+        <div class="footer-links">
+          <a href="help.html">Help</a>
+          <a href="support.html">Support</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+      <nav class="wrap languages" aria-labelledby="languages-label">
+        <span id="languages-label">Languages</span>
+        <a href="index.html" lang="en" hreflang="en" data-lang="en" aria-current="page">English</a>
+        <a href="de/index.html" lang="de" hreflang="de" data-lang="de">Deutsch</a>
+        <a href="fr/index.html" lang="fr" hreflang="fr" data-lang="fr">Français</a>
+        <a href="es/index.html" lang="es" hreflang="es" data-lang="es">Español</a>
+        <a href="pt-br/index.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt-BR">Português (Brasil)</a>
+        <a href="pt-pt/index.html" lang="pt-PT" hreflang="pt-PT" data-lang="pt-PT">Português (Portugal)</a>
+        <a href="it/index.html" lang="it" hreflang="it" data-lang="it">Italiano</a>
+        <a href="nl/index.html" lang="nl" hreflang="nl" data-lang="nl">Nederlands</a>
+        <a href="sv/index.html" lang="sv" hreflang="sv" data-lang="sv">Svenska</a>
+        <a href="da/index.html" lang="da" hreflang="da" data-lang="da">Dansk</a>
+        <a href="nb/index.html" lang="nb" hreflang="nb" data-lang="nb">Norsk bokmål</a>
+        <a href="pl/index.html" lang="pl" hreflang="pl" data-lang="pl">Polski</a>
+      </nav>
     </footer>
+    <script>
+      for (const link of document.querySelectorAll('a[data-lang]'))
+        link.addEventListener('click', () => {
+          try {
+            localStorage.setItem('uair-lang', link.dataset.lang)
+          } catch {}
+        })
+    </script>
   </body>
 </html>
