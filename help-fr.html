@@ -15,10 +15,19 @@
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="index.html"><img src="images/favicon.png" alt="" />Uair</a>
+        <a class="brand" href="index.html"
+          ><img src="images/favicon.png" alt="" /><span class="brand-name">Uair</span></a
+        >
         <nav class="site-nav" aria-label="Site">
           <a href="help-fr.html" aria-current="page">Aide</a>
-          <a href="support.html" lang="en">Support</a>
+          <a href="support.html" hreflang="en"
+            >Assistance <span class="mark" aria-hidden="true">(EN)</span
+            ><span class="visually-hidden"> (en anglais)</span></a
+          >
+          <a href="privacy.html" hreflang="en"
+            >Confidentialité <span class="mark" aria-hidden="true">(EN)</span
+            ><span class="visually-hidden"> (en anglais)</span></a
+          >
         </nav>
       </div>
     </header>
@@ -26,13 +35,13 @@
       <div class="page-head">
         <h1>Aide Uair</h1>
       </div>
-      <nav aria-label="Langues">
-        <p>
-          <a href="help.html" lang="en" hreflang="en">English</a>
-          <a href="help-de.html" lang="de" hreflang="de">Deutsch</a>
-        </p>
+      <nav class="help-languages languages" aria-labelledby="languages-label">
+        <span id="languages-label">Langues</span>
+        <a href="help.html" lang="en" hreflang="en">English</a>
+        <a href="help-de.html" lang="de" hreflang="de">Deutsch</a>
+        <a href="help-fr.html" lang="fr" hreflang="fr" aria-current="page">Français</a>
       </nav>
-      <nav aria-labelledby="topics">
+      <nav class="toc" aria-labelledby="topics">
         <h2 id="topics">Sommaire</h2>
         <ul>
           <li><a href="#timers">Démarrer et classer un minuteur</a></li>
@@ -47,12 +56,13 @@
           <li><a href="#keyboard-zoom">Utiliser le clavier et le zoom</a></li>
         </ul>
       </nav>
-      <section class="page-head" id="timers">
+      <section class="help-section" id="timers">
         <h2>Démarrer et classer un minuteur</h2>
         <p>
-          Appuyez sur <kbd>⌘N</kbd> ou cliquez sur + (<strong>Nouveau minuteur ⌘N</strong>) dans la barre latérale. Le
-          minuteur démarre aussitôt. Appuyez sur <kbd>⌘↩</kbd> pour arrêter le minuteur en cours ou démarrer le minuteur
-          sélectionné si aucun ne tourne. Ajoutez vos notes dans <strong>Description du travail</strong>.
+          Appuyez sur <kbd>⌘N</kbd> ou cliquez sur + (<strong>Nouveau minuteur</strong> <kbd>⌘N</kbd>) dans la barre
+          latérale. Le minuteur démarre aussitôt. Appuyez sur <kbd>⌘↩</kbd> pour arrêter le minuteur en cours ou
+          démarrer le minuteur sélectionné si aucun ne tourne. Ajoutez vos notes dans
+          <strong>Description du travail</strong>.
         </p>
         <p>
           Choisissez <strong>Minuteur</strong> → <strong>Classer sous…</strong> (<kbd>⌘I</kbd>). Sélectionnez ou
@@ -60,17 +70,18 @@
           <strong>Enregistrer</strong>. Si le nom saisi n’existe pas, Uair crée le projet ou l’activité.
         </p>
         <figure>
-          <img
-            src="images/help/fr-timer.png"
-            width="1440"
-            height="900"
-            loading="lazy"
-            alt="La fenêtre principale avec un minuteur en marche : son compteur et le bouton Arrêter au-dessus des entrées de la semaine dans la liste."
-          />
+          <a href="images/help/fr-timer.png"
+            ><img
+              src="images/help/fr-timer.png"
+              width="1440"
+              height="900"
+              loading="lazy"
+              alt="La fenêtre principale avec un minuteur en marche : son compteur et le bouton Arrêter au-dessus des entrées de la semaine dans la liste."
+          /></a>
           <figcaption>Un minuteur en marche, avec les entrées de la semaine en dessous.</figcaption>
         </figure>
       </section>
-      <section class="page-head" id="entries">
+      <section class="help-section" id="entries">
         <h2>Consulter la liste ou le calendrier</h2>
         <p>
           Dans <strong>Liste</strong>, les entrées sont regroupées par jour. Cliquez sur une entrée pour voir ses
@@ -83,17 +94,18 @@
           durée par projet.
         </p>
         <figure>
-          <img
-            src="images/help/fr-calendar.png"
-            width="1440"
-            height="900"
-            loading="lazy"
-            alt="La vue Semaine du calendrier, chaque session sous forme de bloc coloré dans la colonne de son jour."
-          />
+          <a href="images/help/fr-calendar.png"
+            ><img
+              src="images/help/fr-calendar.png"
+              width="1440"
+              height="900"
+              loading="lazy"
+              alt="La vue Semaine du calendrier, chaque session sous forme de bloc coloré dans la colonne de son jour."
+          /></a>
           <figcaption>Calendrier, Semaine : chaque session est un bloc.</figcaption>
         </figure>
       </section>
-      <section class="page-head" id="edit-time">
+      <section class="help-section" id="edit-time">
         <h2>Ajouter ou corriger du temps</h2>
         <p>
           Choisissez <strong>Minuteur</strong> → <strong>Ajouter du temps…</strong>, ou cliquez ou faites glisser le
@@ -116,17 +128,18 @@
           <strong>Coller</strong>. Appuyez sur <kbd>⌘Z</kbd> pour annuler une correction ou un ajout.
         </p>
         <figure>
-          <img
-            src="images/help/fr-add-time.png"
-            width="1440"
-            height="900"
-            loading="lazy"
-            alt="La carte Ajouter du temps, avec Minuteur, Projet, Activité, Jour, Début, Fin et Description du travail, au-dessus de la liste."
-          />
+          <a href="images/help/fr-add-time.png"
+            ><img
+              src="images/help/fr-add-time.png"
+              width="1440"
+              height="900"
+              loading="lazy"
+              alt="La carte Ajouter du temps, avec Minuteur, Projet, Activité, Jour, Début, Fin et Description du travail, au-dessus de la liste."
+          /></a>
           <figcaption>La carte Ajouter du temps, ouverte depuis le ＋ de l’en-tête d’un jour.</figcaption>
         </figure>
       </section>
-      <section class="page-head" id="mini-timer">
+      <section class="help-section" id="mini-timer">
         <h2>Utiliser le mini-minuteur et les épingles</h2>
         <p>
           Choisissez <strong>Présentation</strong> → <strong>Mini-minuteur</strong> (<kbd>⇧⌘M</kbd>) pour garder le
@@ -138,17 +151,18 @@
           son nom pour l’ouvrir dans la fenêtre principale.
         </p>
         <figure>
-          <img
-            src="images/help/fr-mini.png"
-            width="260"
-            height="132"
-            loading="lazy"
-            alt="Le mini-minuteur avec trois minuteurs épinglés, un par ligne ; celui qui tourne a un bouton d’arrêt."
-          />
+          <a href="images/help/fr-mini.png"
+            ><img
+              src="images/help/fr-mini.png"
+              width="260"
+              height="132"
+              loading="lazy"
+              alt="Le mini-minuteur avec trois minuteurs épinglés, un par ligne ; celui qui tourne a un bouton d’arrêt."
+          /></a>
           <figcaption>Le mini-minuteur avec trois épingles.</figcaption>
         </figure>
       </section>
-      <section class="page-head" id="away">
+      <section class="help-section" id="away">
         <h2>Vous absenter ou verrouiller votre Mac</h2>
         <p>
           Quand Uair vous demande quoi faire du temps d’absence, choisissez <strong>Conserver</strong> ou arrêtez le
@@ -162,7 +176,7 @@
           <strong>Reprendre le minuteur</strong> pour continuer.
         </p>
       </section>
-      <section class="page-head" id="export">
+      <section class="help-section" id="export">
         <h2>Exporter une feuille de temps</h2>
         <p>
           Choisissez <strong>Fichier</strong> → <strong>Exporter la feuille de temps…</strong> (<kbd>⌘E</kbd>).
@@ -175,17 +189,18 @@
           ou par session. Pour inclure la session en cours, arrêtez le minuteur avant l’export.
         </p>
         <figure>
-          <img
-            src="images/help/fr-export.png"
-            width="1440"
-            height="900"
-            loading="lazy"
-            alt="La boîte de dialogue Exporter la feuille de temps, avec la période, les projets, le format et les boutons Copier et Exporter…."
-          />
+          <a href="images/help/fr-export.png"
+            ><img
+              src="images/help/fr-export.png"
+              width="1440"
+              height="900"
+              loading="lazy"
+              alt="La boîte de dialogue Exporter la feuille de temps, avec la période, les projets, le format et les boutons Copier et Exporter…."
+          /></a>
           <figcaption>La boîte de dialogue Exporter la feuille de temps.</figcaption>
         </figure>
       </section>
-      <section class="page-head" id="import">
+      <section class="help-section" id="import">
         <h2>Importer des projets et des activités</h2>
         <p>
           Choisissez <strong>Fichier</strong> → <strong>Importer projets &amp; activités…</strong>, puis
@@ -198,7 +213,7 @@
           <kbd>⌘Z</kbd> pour annuler tout l’import.
         </p>
       </section>
-      <section class="page-head" id="backups">
+      <section class="help-section" id="backups">
         <h2>Restaurer vos données</h2>
         <p>
           Uair garde des sauvegardes quotidiennes sur votre Mac. Dans <strong>Réglages</strong> →
@@ -212,7 +227,7 @@
           la restauration.
         </p>
       </section>
-      <section class="page-head" id="trial">
+      <section class="help-section" id="trial">
         <h2>Démarrer l’essai ou débloquer Uair</h2>
         <p>
           Ouvrez <strong>Réglages</strong> → <strong>Achat</strong> et choisissez
@@ -225,7 +240,7 @@
           choisissez <strong>Restaurer les achats</strong> dans le même onglet.
         </p>
       </section>
-      <section class="page-head" id="keyboard-zoom">
+      <section class="help-section" id="keyboard-zoom">
         <h2>Utiliser le clavier et le zoom</h2>
         <p>
           Appuyez sur <kbd>Tab</kbd> pour entrer dans la barre latérale, puis sur <kbd>↑</kbd> et <kbd>↓</kbd> pour
@@ -241,18 +256,18 @@
           mini-minuteur reste à 100 %.
         </p>
       </section>
-      <section>
+      <section class="help-section">
         <h2>Besoin d’aide ?</h2>
-        <p><a href="support.html" hreflang="en">Contacter l’assistance Uair</a></p>
+        <p class="link-line"><a href="support.html" hreflang="en">Contacter l’assistance Uair</a></p>
       </section>
     </main>
     <footer class="site-footer">
       <div class="wrap">
         <span>© 2026 Uair</span>
         <nav aria-label="Pied de page">
-          <a href="help-fr.html">Aide</a>
-          <a href="support.html" lang="en">Support</a>
-          <a href="privacy.html">Vie privée</a>
+          <a href="help-fr.html" aria-current="page">Aide</a>
+          <a href="support.html" hreflang="en">Assistance (en anglais)</a>
+          <a href="privacy.html" hreflang="en">Politique de confidentialité (en anglais)</a>
         </nav>
       </div>
     </footer>

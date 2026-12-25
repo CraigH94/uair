@@ -7,6 +7,13 @@
     <meta name="description" content="Timeføring for kundeoppdrag" />
     <meta name="color-scheme" content="light dark" />
     <link rel="canonical" href="https://craigh94.github.io/uair/nb/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Uair · Timeliste og timeføring for Macen din" />
+    <meta property="og:description" content="Timeføring for kundeoppdrag" />
+    <meta property="og:url" content="https://craigh94.github.io/uair/nb/" />
+    <meta property="og:locale" content="nb_NO" />
+    <meta property="og:image" content="https://craigh94.github.io/uair/images/home/en-1.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="alternate" hreflang="en" href="https://craigh94.github.io/uair/" />
     <link rel="alternate" hreflang="de" href="https://craigh94.github.io/uair/de/" />
     <link rel="alternate" hreflang="fr" href="https://craigh94.github.io/uair/fr/" />
@@ -25,74 +32,215 @@
     <link rel="stylesheet" href="../style.css" />
   </head>
   <body>
-    <header class="site-header home-header">
+    <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="index.html"><img src="../images/favicon.png" alt="" />Uair</a>
-        <nav class="site-nav">
-          <a href="../help.html" hreflang="en">Hjelp (på engelsk)</a>
-          <a href="../support.html" hreflang="en">Kundestøtte (på engelsk)</a>
-          <a href="../privacy.html" hreflang="en">Personvernerklæring (på engelsk)</a>
+        <a class="brand" href="index.html"
+          ><img src="../images/favicon.png" alt="" /><span class="brand-name">Uair</span></a
+        >
+        <nav class="site-nav" aria-label="Nettsted">
+          <a href="../help.html" hreflang="en"
+            >Hjelp <span class="mark" aria-hidden="true">(EN)</span
+            ><span class="visually-hidden"> (på engelsk)</span></a
+          >
+          <a href="../support.html" hreflang="en"
+            >Kundestøtte <span class="mark" aria-hidden="true">(EN)</span
+            ><span class="visually-hidden"> (på engelsk)</span></a
+          >
+          <a href="../privacy.html" hreflang="en"
+            >Personvern <span class="mark" aria-hidden="true">(EN)</span
+            ><span class="visually-hidden"> (på engelsk)</span></a
+          >
         </nav>
       </div>
     </header>
     <main>
       <div class="wrap hero">
-        <img class="hero-icon" src="../images/icon-512.png" alt="" />
-        <h1>Uair</h1>
-        <p class="subtitle">Timeliste</p>
-        <p class="lead">
-          Gi kunden en timeliste der det er lett å sjekke timer og beløp. Dataene blir på Macen. Prøv gratis i 14 dager,
-          og betal deretter én gang, uten abonnement.
-        </p>
-        <div class="actions">
-          <a class="button primary" href="https://apps.apple.com/app/id6817357562">Last ned fra Mac App Store</a>
+        <div>
+          <p class="subtitle"><strong>Uair</strong> · Timeliste</p>
+          <h1>Gi kunden en timeliste der det er lett å sjekke timer og beløp</h1>
+          <p class="lead">Dataene blir på Macen. Prøv gratis i 14 dager, og betal deretter én gang, uten abonnement.</p>
+          <div class="actions">
+            <a class="button primary" href="https://apps.apple.com/app/id6817357562">Last ned fra Mac App Store</a>
+          </div>
+          <p class="phone-note">Uair er en Mac-app. Knappen ovenfor åpner appens side i App Store.</p>
+          <p class="note">Apple-brikke · macOS 13 eller nyere</p>
+          <p class="note pronunciation">Uair uttales «au-er».</p>
         </div>
-        <ul class="facts">
-          <li>macOS 13 eller nyere</li>
-          <li>Prøv gratis i 14 dager</li>
-          <li>Betal én gang, uten abonnement</li>
-          <li>12 språk</li>
-        </ul>
-        <p class="note pronunciation">Uair uttales «au-er».</p>
+        <img class="hero-icon" src="../images/icon-512.png" width="224" height="224" alt="" />
       </div>
-      <section class="wrap">
-        <p class="intro">
-          Gi kunden en timeliste der det er lett å sjekke timer og beløp for hvert prosjektnummer. Legg PDF-en ved
-          fakturaen, og se i Excel hvordan hver sum er regnet ut.
+      <section class="wrap" aria-label="Timeliste">
+        <ul class="cards">
+          <li class="track">
+            <h2>Før kundetimer med ett klikk</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <path class="track" d="M0 24L288 24" />
+              <rect class="tone" x="0" y="8" width="204" height="32" rx="4" />
+              <path class="now" d="M212 2L212 46" />
+            </svg>
+          </li>
+          <li class="switch">
+            <h2>Bytt oppgave uten å bytte vindu</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <rect class="pink" x="0" y="8" width="62" height="32" rx="4" />
+              <rect class="indigo" x="66" y="8" width="34" height="32" rx="4" />
+              <rect class="emerald" x="104" y="8" width="78" height="32" rx="4" />
+              <rect class="pink" x="186" y="8" width="28" height="32" rx="4" />
+              <rect class="sky" x="218" y="8" width="70" height="32" rx="4" />
+            </svg>
+          </li>
+          <li class="forgot">
+            <h2>Legg til glemte timer i kalenderen</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <rect class="tone" x="0" y="8" width="88" height="32" rx="4" />
+              <rect class="gap" x="93" y="9" width="86" height="30" rx="4" />
+              <path class="plus" d="M136 17L136 31" />
+              <path class="plus" d="M129 24L143 24" />
+              <rect class="tone" x="184" y="8" width="104" height="32" rx="4" />
+            </svg>
+          </li>
+          <li class="import">
+            <h2>Importer prosjektlisten din fra Excel</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <circle class="emerald" cx="4" cy="6" r="4" />
+              <path class="text" d="M18 6L100 6" />
+              <circle class="amber" cx="150" cy="6" r="4" />
+              <path class="text" d="M164 6L268 6" />
+              <circle class="purple" cx="4" cy="24" r="4" />
+              <path class="text" d="M18 24L78 24" />
+              <circle class="sky" cx="150" cy="24" r="4" />
+              <path class="text" d="M164 24L254 24" />
+              <circle class="pink" cx="4" cy="42" r="4" />
+              <path class="text" d="M18 42L116 42" />
+              <circle class="indigo" cx="150" cy="42" r="4" />
+              <path class="text" d="M164 42L232 42" />
+            </svg>
+          </li>
+          <li class="week">
+            <h2>Ukas timeliste, klar for kunden</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <rect class="tone" x="0" y="16" width="36" height="30" rx="4" />
+              <path class="track" d="M0 47L36 47" />
+              <rect class="tone" x="42" y="8" width="36" height="38" rx="4" />
+              <path class="track" d="M42 47L78 47" />
+              <rect class="tone" x="84" y="22" width="36" height="24" rx="4" />
+              <path class="track" d="M84 47L120 47" />
+              <rect class="tone" x="126" y="4" width="36" height="42" rx="4" />
+              <path class="track" d="M126 47L162 47" />
+              <rect class="tone" x="168" y="13" width="36" height="33" rx="4" />
+              <path class="track" d="M168 47L204 47" />
+              <path class="track" d="M210 47L246 47" />
+              <path class="track" d="M252 47L288 47" />
+            </svg>
+          </li>
+          <li class="sheet">
+            <h2>Eller som regneark, med summene</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <path class="text" d="M0 6L120 6" />
+              <path class="text" d="M176 6L206 6" />
+              <path class="text" d="M252 6L288 6" />
+              <path class="text" d="M0 20L92 20" />
+              <path class="text" d="M176 20L206 20" />
+              <path class="text" d="M252 20L288 20" />
+              <path class="rule" d="M0 31L288 31" />
+              <path class="sum" d="M0 42L58 42" />
+              <path class="sum" d="M244 42L288 42" />
+            </svg>
+          </li>
+        </ul>
+      </section>
+      <section class="wrap tracking">
+        <h2>Bytt tidtaker når arbeidet skifter</h2>
+        <p>
+          Start en tidtaker fra menylinjen, eller fest de du bruker mest til den flytende minitidtakeren. Glemte du å
+          starte etter en kundesamtale? Legg til tiden i kalenderen. Dra en økt for å flytte den, eller dra i kanten for
+          å justere varigheten.
         </p>
-        <div class="grid">
-          <div class="card">
-            <h2>Bruk prosjektlisten du allerede har</h2>
-            <p>
-              Importer prosjekter og timesatser fra Excel eller CSV. Velg hvilke kolonner som skal brukes, og se gjennom
-              endringene før du lagrer. Før både fakturerbar og ikke-fakturerbar tid. Når du øker timesatsen, velger du
-              datoen den gjelder fra. Tidligere arbeid beholder satsen som gjaldt da.
-            </p>
-          </div>
-          <div class="card">
-            <h2>Bytt tidtaker når arbeidet skifter</h2>
-            <p>
-              Start en tidtaker fra menylinjen, eller fest de du bruker mest til den flytende minitidtakeren. Glemte du
-              å starte etter en kundesamtale? Legg til tiden i kalenderen. Dra en økt for å flytte den, eller dra i
-              kanten for å justere varigheten.
-            </p>
-          </div>
-          <div class="card">
-            <h2>Send kunden timene som gjelder oppdraget</h2>
-            <p>
-              Velg hvilke prosjekter og datoer du vil ta med. PDF-en viser et sammendrag av timer og beløp.
-              Excel-arbeidsboken har summer per prosjekt og en oversikt dag for dag. Du kan også eksportere til CSV
-              eller kopiere radene til et regneark.
-            </p>
-          </div>
-          <div class="card">
-            <h2>Timelistene blir på Macen</h2>
-            <p>
-              Uair fungerer uten nett og krever ingen Uair-konto. Appen samler ikke inn bruksstatistikk og lagrer
-              daglige sikkerhetskopier på Macen.
-            </p>
-          </div>
-          <div class="card">
+        <figure>
+          <a href="../images/help/en-calendar.png">
+            <img
+              src="../images/help/en-calendar.png"
+              alt="Vinduet i Uair: en tidtaker som går, over uken i kalenderen"
+              width="1440"
+              height="900"
+              loading="lazy"
+            />
+          </a>
+        </figure>
+      </section>
+      <section class="wrap export">
+        <div>
+          <h2>Send kunden timene som gjelder oppdraget</h2>
+          <p>
+            Velg hvilke prosjekter og datoer du vil ta med. PDF-en viser et sammendrag av timer og beløp.
+            Excel-arbeidsboken har summer per prosjekt og en oversikt dag for dag. Du kan også eksportere til CSV eller
+            kopiere radene til et regneark.
+          </p>
+        </div>
+        <div class="sample">
+          <table>
+            <caption>
+              Eksempel på timeliste ·
+              <span class="period">september 2026</span>
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Dato</th>
+                <th scope="col">Prosjekt / prosess</th>
+                <th scope="col" class="description">Beskrivelse</th>
+                <th scope="col" class="hours">Timer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="date">28. sep.</td>
+                <td lang="en">ALP-104 · Alpenblick <span class="process">Development</span></td>
+                <td class="description" lang="en">Checkout flow</td>
+                <td class="hours">2,57</td>
+              </tr>
+              <tr>
+                <td class="date">29. sep.</td>
+                <td lang="en">ALP-104 · Alpenblick <span class="process">Design</span></td>
+                <td class="description" lang="en">Landing page mockups</td>
+                <td class="hours">3,13</td>
+              </tr>
+              <tr>
+                <td class="date">30. sep.</td>
+                <td lang="en">ALP-104 · Alpenblick <span class="process">Testing</span></td>
+                <td class="description" lang="en">UAT support</td>
+                <td class="hours">0,73</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr class="total">
+                <th scope="row" colspan="2">Totalt</th>
+                <td class="description duration">6 t 26 min</td>
+                <td class="hours">6,43</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+      <section class="wrap pair">
+        <div>
+          <h2>Bruk prosjektlisten du allerede har</h2>
+          <p>
+            Importer prosjekter og timesatser fra Excel eller CSV. Velg hvilke kolonner som skal brukes, og se gjennom
+            endringene før du lagrer. Før både fakturerbar og ikke-fakturerbar tid. Når du øker timesatsen, velger du
+            datoen den gjelder fra. Tidligere arbeid beholder satsen som gjaldt da.
+          </p>
+        </div>
+        <div>
+          <h2>Timelistene blir på Macen</h2>
+          <p>
+            Uair fungerer uten nett og krever ingen Uair-konto. Appen samler ikke inn bruksstatistikk og lagrer daglige
+            sikkerhetskopier på Macen.
+          </p>
+          <p class="link-line"><a href="../privacy.html" hreflang="en">Personvernerklæring (på engelsk)</a></p>
+        </div>
+      </section>
+      <section class="wrap closing">
+        <div class="card">
+          <div>
             <h2>Prøv Uair på et kundeoppdrag</h2>
             <p>
               Før og eksporter timer gratis i 14 dager. Prøveperioden utløper uten at du blir belastet. Et engangskjøp
@@ -100,11 +248,10 @@
               velger å ikke kjøpe.
             </p>
           </div>
+          <div class="actions">
+            <a class="button primary" href="https://apps.apple.com/app/id6817357562">Last ned fra Mac App Store</a>
+          </div>
         </div>
-        <p class="note closing">
-          Uair finnes på norsk bokmål, engelsk, tysk, fransk, spansk, portugisisk (Brasil og Portugal), italiensk,
-          nederlandsk, svensk, dansk og polsk.
-        </p>
       </section>
     </main>
     <footer class="site-footer">

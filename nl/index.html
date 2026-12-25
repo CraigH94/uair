@@ -7,6 +7,13 @@
     <meta name="description" content="Uren bijhouden voor klanten" />
     <meta name="color-scheme" content="light dark" />
     <link rel="canonical" href="https://craigh94.github.io/uair/nl/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Uair · Urenstaat en urenregistratie voor je Mac" />
+    <meta property="og:description" content="Uren bijhouden voor klanten" />
+    <meta property="og:url" content="https://craigh94.github.io/uair/nl/" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:image" content="https://craigh94.github.io/uair/images/home/en-1.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="alternate" hreflang="en" href="https://craigh94.github.io/uair/" />
     <link rel="alternate" hreflang="de" href="https://craigh94.github.io/uair/de/" />
     <link rel="alternate" hreflang="fr" href="https://craigh94.github.io/uair/fr/" />
@@ -25,74 +32,217 @@
     <link rel="stylesheet" href="../style.css" />
   </head>
   <body>
-    <header class="site-header home-header">
+    <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="index.html"><img src="../images/favicon.png" alt="" />Uair</a>
-        <nav class="site-nav">
-          <a href="../help.html" hreflang="en">Help (in het Engels)</a>
-          <a href="../support.html" hreflang="en">Ondersteuning (in het Engels)</a>
-          <a href="../privacy.html" hreflang="en">Privacybeleid (in het Engels)</a>
+        <a class="brand" href="index.html"
+          ><img src="../images/favicon.png" alt="" /><span class="brand-name">Uair</span></a
+        >
+        <nav class="site-nav" aria-label="Site">
+          <a href="../help.html" hreflang="en"
+            >Help <span class="mark" aria-hidden="true">(EN)</span
+            ><span class="visually-hidden"> (in het Engels)</span></a
+          >
+          <a href="../support.html" hreflang="en"
+            >Ondersteuning <span class="mark" aria-hidden="true">(EN)</span
+            ><span class="visually-hidden"> (in het Engels)</span></a
+          >
+          <a href="../privacy.html" hreflang="en"
+            >Privacy <span class="mark" aria-hidden="true">(EN)</span
+            ><span class="visually-hidden"> (in het Engels)</span></a
+          >
         </nav>
       </div>
     </header>
     <main>
       <div class="wrap hero">
-        <img class="hero-icon" src="../images/icon-512.png" alt="" />
-        <h1>Uair</h1>
-        <p class="subtitle">Urenregistratie</p>
-        <p class="lead">
-          Maak een urenstaat die je klant kan controleren. Je gegevens blijven op je Mac. Probeer Uair 14 dagen gratis
-          en betaal daarna één keer, zonder abonnement.
-        </p>
-        <div class="actions">
-          <a class="button primary" href="https://apps.apple.com/app/id6817357562">Download in de Mac App Store</a>
+        <div>
+          <p class="subtitle"><strong>Uair</strong> · Urenregistratie</p>
+          <h1>Maak een urenstaat die je klant kan controleren</h1>
+          <p class="lead">
+            Je gegevens blijven op je Mac. Probeer Uair 14 dagen gratis en betaal daarna één keer, zonder abonnement.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="https://apps.apple.com/app/id6817357562">Download in de Mac App Store</a>
+          </div>
+          <p class="phone-note">Uair is een Mac-app. De knop hierboven opent de pagina in de App Store.</p>
+          <p class="note">Apple-chip · macOS 13 of nieuwer</p>
+          <p class="note pronunciation">Je spreekt Uair uit als ‘au-er’.</p>
         </div>
-        <ul class="facts">
-          <li>macOS 13 of nieuwer</li>
-          <li>14 dagen gratis proberen</li>
-          <li>Eén keer betalen, geen abonnement</li>
-          <li>12 talen</li>
-        </ul>
-        <p class="note pronunciation">Je spreekt Uair uit als ‘au-er’.</p>
+        <img class="hero-icon" src="../images/icon-512.png" width="224" height="224" alt="" />
       </div>
-      <section class="wrap">
-        <p class="intro">
-          Maak een urenstaat die je klant kan controleren, met projectnummers, uren en uurtarieven. Voeg de PDF toe aan
-          je factuur en bekijk in Excel hoe elk totaal is opgebouwd.
+      <section class="wrap" aria-label="Urenregistratie">
+        <ul class="cards">
+          <li class="track">
+            <h2>Boek klanturen met één klik</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <path class="track" d="M0 24L288 24" />
+              <rect class="tone" x="0" y="8" width="204" height="32" rx="4" />
+              <path class="now" d="M212 2L212 46" />
+            </svg>
+          </li>
+          <li class="switch">
+            <h2>Wissel van taak zonder vensterwissel</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <rect class="pink" x="0" y="8" width="62" height="32" rx="4" />
+              <rect class="indigo" x="66" y="8" width="34" height="32" rx="4" />
+              <rect class="emerald" x="104" y="8" width="78" height="32" rx="4" />
+              <rect class="pink" x="186" y="8" width="28" height="32" rx="4" />
+              <rect class="sky" x="218" y="8" width="70" height="32" rx="4" />
+            </svg>
+          </li>
+          <li class="forgot">
+            <h2>Vul vergeten uren aan in de agenda</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <rect class="tone" x="0" y="8" width="88" height="32" rx="4" />
+              <rect class="gap" x="93" y="9" width="86" height="30" rx="4" />
+              <path class="plus" d="M136 17L136 31" />
+              <path class="plus" d="M129 24L143 24" />
+              <rect class="tone" x="184" y="8" width="104" height="32" rx="4" />
+            </svg>
+          </li>
+          <li class="import">
+            <h2>Importeer je projectlijst uit Excel</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <circle class="emerald" cx="4" cy="6" r="4" />
+              <path class="text" d="M18 6L100 6" />
+              <circle class="amber" cx="150" cy="6" r="4" />
+              <path class="text" d="M164 6L268 6" />
+              <circle class="purple" cx="4" cy="24" r="4" />
+              <path class="text" d="M18 24L78 24" />
+              <circle class="sky" cx="150" cy="24" r="4" />
+              <path class="text" d="M164 24L254 24" />
+              <circle class="pink" cx="4" cy="42" r="4" />
+              <path class="text" d="M18 42L116 42" />
+              <circle class="indigo" cx="150" cy="42" r="4" />
+              <path class="text" d="M164 42L232 42" />
+            </svg>
+          </li>
+          <li class="week">
+            <h2>Je week als urenstaat voor de klant</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <rect class="tone" x="0" y="16" width="36" height="30" rx="4" />
+              <path class="track" d="M0 47L36 47" />
+              <rect class="tone" x="42" y="8" width="36" height="38" rx="4" />
+              <path class="track" d="M42 47L78 47" />
+              <rect class="tone" x="84" y="22" width="36" height="24" rx="4" />
+              <path class="track" d="M84 47L120 47" />
+              <rect class="tone" x="126" y="4" width="36" height="42" rx="4" />
+              <path class="track" d="M126 47L162 47" />
+              <rect class="tone" x="168" y="13" width="36" height="33" rx="4" />
+              <path class="track" d="M168 47L204 47" />
+              <path class="track" d="M210 47L246 47" />
+              <path class="track" d="M252 47L288 47" />
+            </svg>
+          </li>
+          <li class="sheet">
+            <h2>Of als spreadsheet, met de totalen</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <path class="text" d="M0 6L120 6" />
+              <path class="text" d="M176 6L206 6" />
+              <path class="text" d="M252 6L288 6" />
+              <path class="text" d="M0 20L92 20" />
+              <path class="text" d="M176 20L206 20" />
+              <path class="text" d="M252 20L288 20" />
+              <path class="rule" d="M0 31L288 31" />
+              <path class="sum" d="M0 42L58 42" />
+              <path class="sum" d="M244 42L288 42" />
+            </svg>
+          </li>
+        </ul>
+      </section>
+      <section class="wrap tracking">
+        <h2>Houd je uren bij terwijl je werkt</h2>
+        <p>
+          Start een timer vanuit de menubalk of maak je meest gebruikte timers vast aan de zwevende minitimer. Vergeten
+          om de timer te starten? Voeg de tijd achteraf toe in de agenda. Versleep een sessie om de begin- en eindtijd
+          aan te passen of wijzig de duur door een rand te verslepen.
         </p>
-        <div class="grid">
-          <div class="card">
-            <h2>Begin met je eigen projectlijst</h2>
-            <p>
-              Importeer namen, nummers en uurtarieven uit Excel of CSV. Koppel de kolommen en bekijk de wijzigingen
-              vooraf. Houd factureerbare uren en intern werk apart bij. Gaat je tarief omhoog? Stel de ingangsdatum in.
-              Eerder werk behoudt het oude uurtarief.
-            </p>
-          </div>
-          <div class="card">
-            <h2>Houd je uren bij terwijl je werkt</h2>
-            <p>
-              Start een timer vanuit de menubalk of maak je meest gebruikte timers vast aan de zwevende minitimer.
-              Vergeten om de timer te starten? Voeg de tijd achteraf toe in de agenda. Versleep een sessie om de begin-
-              en eindtijd aan te passen of wijzig de duur door een rand te verslepen.
-            </p>
-          </div>
-          <div class="card">
-            <h2>Stuur je klant een duidelijke urenstaat</h2>
-            <p>
-              Kies welke projecten en welke periode je wilt opnemen. Voeg een PDF met een overzicht van uren en bedragen
-              toe aan je factuur. In Excel krijg je ook totalen per project en een uitsplitsing per dag. Exporteer
-              desgewenst naar CSV of kopieer de rijen rechtstreeks naar een spreadsheet.
-            </p>
-          </div>
-          <div class="card">
-            <h2>Je gegevens blijven op je Mac</h2>
-            <p>
-              Uair werkt offline, vraagt geen Uair-account en maakt dagelijks een reservekopie op je Mac als je de app
-              gebruikt.
-            </p>
-          </div>
-          <div class="card">
+        <figure>
+          <a href="../images/help/en-calendar.png">
+            <img
+              src="../images/help/en-calendar.png"
+              alt="Het venster van Uair: een lopende timer boven de week in de agenda"
+              width="1440"
+              height="900"
+              loading="lazy"
+            />
+          </a>
+        </figure>
+      </section>
+      <section class="wrap export">
+        <div>
+          <h2>Stuur je klant een duidelijke urenstaat</h2>
+          <p>
+            Kies welke projecten en welke periode je wilt opnemen. Voeg een PDF met een overzicht van uren en bedragen
+            toe aan je factuur. In Excel krijg je ook totalen per project en een uitsplitsing per dag. Exporteer
+            desgewenst naar CSV of kopieer de rijen rechtstreeks naar een spreadsheet.
+          </p>
+        </div>
+        <div class="sample">
+          <table>
+            <caption>
+              Voorbeeld van een urenstaat ·
+              <span class="period">september 2026</span>
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Datum</th>
+                <th scope="col">Project / proces</th>
+                <th scope="col" class="description">Omschrijving</th>
+                <th scope="col" class="hours">Uren</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="date">28 sep</td>
+                <td lang="en">ALP-104 · Alpenblick <span class="process">Development</span></td>
+                <td class="description" lang="en">Checkout flow</td>
+                <td class="hours">2,57</td>
+              </tr>
+              <tr>
+                <td class="date">29 sep</td>
+                <td lang="en">ALP-104 · Alpenblick <span class="process">Design</span></td>
+                <td class="description" lang="en">Landing page mockups</td>
+                <td class="hours">3,13</td>
+              </tr>
+              <tr>
+                <td class="date">30 sep</td>
+                <td lang="en">ALP-104 · Alpenblick <span class="process">Testing</span></td>
+                <td class="description" lang="en">UAT support</td>
+                <td class="hours">0,73</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr class="total">
+                <th scope="row" colspan="2">Totaal</th>
+                <td class="description duration">6 u 26 min</td>
+                <td class="hours">6,43</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+      <section class="wrap pair">
+        <div>
+          <h2>Begin met je eigen projectlijst</h2>
+          <p>
+            Importeer namen, nummers en uurtarieven uit Excel of CSV. Koppel de kolommen en bekijk de wijzigingen
+            vooraf. Houd factureerbare uren en intern werk apart bij. Gaat je tarief omhoog? Stel de ingangsdatum in.
+            Eerder werk behoudt het oude uurtarief.
+          </p>
+        </div>
+        <div>
+          <h2>Je gegevens blijven op je Mac</h2>
+          <p>
+            Uair werkt offline, vraagt geen Uair-account en maakt dagelijks een reservekopie op je Mac als je de app
+            gebruikt.
+          </p>
+          <p class="link-line"><a href="../privacy.html" hreflang="en">Privacybeleid (in het Engels)</a></p>
+        </div>
+      </section>
+      <section class="wrap closing">
+        <div class="card">
+          <div>
             <h2>Probeer het op een lopend project</h2>
             <p>
               Registreer en exporteer 14 dagen gratis je uren. Aan het einde van de proefperiode wordt niets
@@ -100,11 +250,10 @@
               Ook zonder aankoop kun je je geregistreerde uren blijven bekijken en exporteren.
             </p>
           </div>
+          <div class="actions">
+            <a class="button primary" href="https://apps.apple.com/app/id6817357562">Download in de Mac App Store</a>
+          </div>
         </div>
-        <p class="note closing">
-          De app is beschikbaar in het Nederlands, Engels, Duits, Frans, Spaans, Portugees (Brazilië en Portugal),
-          Italiaans, Zweeds, Deens, Noors (Bokmål) en Pools.
-        </p>
       </section>
     </main>
     <footer class="site-footer">

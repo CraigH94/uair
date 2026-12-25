@@ -1,29 +1,41 @@
+/* The website's look: DESIGN.md's Quiet Ledger on the web (D177). The colours are DESIGN.md's tokens in both themes,
+   the corners its rounded scale, and the font sizes its site-* type ramp. scripts/site.test.mjs checks all three and
+   measures every text pair below. */
+
 :root {
-  --bg: #f7f7f3;
-  --surface: #ffffff;
-  --text: #1d1f1a;
-  --muted: #676b60;
-  --accent: #66764b;
-  --accent-text: #54623d;
-  --accent-soft: rgba(102, 118, 75, 0.12);
-  --on-accent: #ffffff;
-  --rule: #e2e3dc;
-  --shadow: 0 1px 2px rgba(29, 31, 26, 0.04), 0 8px 24px rgba(29, 31, 26, 0.06);
-  --icon-shadow: drop-shadow(0 12px 28px rgba(60, 74, 44, 0.28));
+  --bg: #f5f5f4; /* Stone: the ground */
+  --surface: #ffffff; /* Paper: cards and keys */
+  --text: #1d1d1f; /* Graphite */
+  --muted: #65656a; /* Pencil */
+  --rule: rgba(0, 0, 0, 0.08); /* Hairline */
+  --hover: rgba(0, 0, 0, 0.05); /* Hover Wash: code and the secondary button */
+  --accent: #66764b; /* Field Sage: the fill under the download button's text */
+  --accent-text: #54623d; /* Field Sage Ink: links and the focus ring */
+  --accent-soft: rgba(122, 138, 94, 0.12); /* Sage Wash: the current page's nav item, nothing else */
+  --selection: rgba(102, 118, 75, 0.3); /* Sage Glow: behind selected text, as in the app's fields */
+  --on-accent: #ffffff; /* On Fill */
+  --focus: var(--accent-text);
+  --project-indigo: #6366f1; /* The app's project colours, in the homepage's cards only (D179) */
+  --project-pink: #ec4899;
+  --project-amber: #f59e0b;
+  --project-emerald: #10b981;
+  --project-sky: #0284c7;
+  --project-purple: #9333ea;
+  --icon-shadow: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.16));
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #131512;
-    --surface: #1c1f1a;
-    --text: #f1f2ec;
-    --muted: #a2a797;
-    --accent: #7d8d60;
-    --accent-text: #b4c398;
-    --accent-soft: rgba(174, 189, 146, 0.14);
-    --on-accent: var(--bg);
-    --rule: #2d3129;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+    --bg: #262627;
+    --surface: #1e1e1f;
+    --text: #f5f5f7;
+    --muted: #a8a8ad;
+    --rule: rgba(255, 255, 255, 0.08);
+    --hover: rgba(255, 255, 255, 0.06);
+    --accent: #6d7b54;
+    --accent-text: #aebd92;
+    --accent-soft: rgba(166, 181, 138, 0.14);
+    --selection: rgba(122, 138, 94, 0.18);
     --icon-shadow: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.5));
   }
 }
@@ -47,7 +59,19 @@ body {
     Helvetica,
     Arial,
     sans-serif;
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+summary {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 a {
@@ -60,18 +84,27 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 
+/* What the browser draws follows the palette too (The No System Blue Rule): selected text is Graphite on Sage Glow,
+   as in the app's fields. A button's label isn't selectable, as on the Mac, so the glow never lands on the sage fill,
+   where Graphite wouldn't read. */
+
+::selection {
+  background: var(--selection);
+  color: var(--text);
+}
+
 code {
   font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-  font-size: 0.86em;
+  font-size: 15px;
   padding: 0.1em 0.35em;
   border-radius: 5px;
-  background: var(--accent-soft);
+  background: var(--hover);
   overflow-wrap: anywhere;
 }
 
 kbd {
   font-family: inherit;
-  font-size: 0.9em;
+  font-size: 15px;
   padding: 0.05em 0.4em;
   border: 1px solid var(--rule);
   border-bottom-width: 2px;
@@ -85,36 +118,60 @@ kbd {
   padding: 0 20px;
 }
 
-.narrow {
-  max-width: 44rem;
+/* Running text keeps to about 65 characters a line. A ch is the width of a 0, about a third wider than the average
+   letter and space, so 48ch holds about 65 characters. The hand-written pages' column is wider, 65ch (its padding
+   outside that), so headings and Help's screenshots can use the room. */
+
+p,
+li,
+figcaption {
+  max-width: 48ch;
 }
 
-/* Header */
+.narrow {
+  box-sizing: content-box;
+  max-width: 65ch;
+}
+
+/* Header: solid Stone, or Stone over a blur where the reader hasn't asked for less transparency. */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: color-mix(in srgb, var(--bg) 85%, transparent);
-  -webkit-backdrop-filter: saturate(180%) blur(16px);
-  backdrop-filter: saturate(180%) blur(16px);
+  background: var(--bg);
   border-bottom: 1px solid var(--rule);
 }
 
+@media (prefers-reduced-transparency: no-preference) {
+  .site-header {
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    backdrop-filter: saturate(180%) blur(16px);
+  }
+}
+
+/* Every page's header is the same: the brand and a nav of Help, Support and Privacy. The links are 36 px tall. In a
+   language whose three labels don't fit beside the brand they wrap below it, so on a narrow screen the header
+   doesn't stay put: a two-row header would cover too much of the page. */
+
 .site-header .wrap {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  height: 56px;
+  gap: 0 8px;
+  min-height: 56px;
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-height: 36px;
   color: var(--text);
   font-weight: 600;
-  font-size: 1.05rem;
+  font-size: 17px;
   text-decoration: none;
 }
 
@@ -125,18 +182,21 @@ kbd {
 
 .site-nav {
   display: flex;
-  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .site-nav a {
-  padding: 6px 12px;
-  border-radius: 999px;
+  padding: 6px 8px;
+  border-radius: 7px;
   color: var(--muted);
-  font-size: 0.94rem;
+  font-size: 15px;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .site-nav a:hover {
+  background: var(--hover);
   color: var(--text);
 }
 
@@ -145,154 +205,470 @@ kbd {
   background: var(--accent-soft);
 }
 
-/* The homepages' header holds three links, labelled in the page's language; on a narrow screen they wrap below the
-   brand, and the header stops being sticky so it doesn't cover the page. */
+/* The short (EN) that marks an English-only page is for the eye; the full words are for a screen reader. */
 
-.home-header .wrap {
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  height: auto;
-  min-height: 56px;
-  padding-top: 8px;
-  padding-bottom: 8px;
-}
-
-.home-header .site-nav {
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-
-.home-header .site-nav a {
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip-path: inset(50%);
   white-space: nowrap;
 }
 
 @media (max-width: 520px) {
-  .home-header {
+  .site-header {
     position: static;
   }
 
-  .home-header .site-nav {
-    justify-content: flex-start;
-    margin-left: -12px;
+  .site-header .wrap {
+    padding-top: 4px;
+    padding-bottom: 4px;
   }
 }
 
-/* Hero */
+/* Below 420 px the three links of the longest languages (Polish's, about 285 px with their marks) only fit beside
+   the brand if its name goes: the icon stays, and the name stays for a screen reader. */
+
+@media (max-width: 420px) {
+  .site-header .wrap {
+    padding-left: 12px;
+    padding-right: 12px;
+    gap: 0;
+  }
+
+  .site-nav {
+    gap: 0 2px;
+  }
+
+  .site-nav a {
+    padding-left: 3px;
+    padding-right: 3px;
+  }
+
+  .mark {
+    font-size: 14px;
+  }
+
+  .brand-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Hero: the promise beside the icon; on a phone the icon sits above it, smaller. */
 
 .hero {
-  padding: 72px 0 56px;
-  text-align: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 32px 64px;
+  padding-top: 64px;
+  padding-bottom: 40px;
 }
 
 .hero-icon {
-  width: 144px;
-  height: 144px;
+  width: 224px;
+  height: 224px;
   filter: var(--icon-shadow);
 }
 
 .hero h1 {
-  margin: 20px 0 4px;
-  font-size: clamp(2.4rem, 6vw, 3.2rem);
+  margin: 0 0 20px;
+  font-size: 48px;
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
 
+/* The name and what it is, as a signature over the headline. */
+
 .hero .subtitle {
-  margin: 0 0 20px;
+  margin: 0 0 12px;
   color: var(--muted);
-  font-size: 1.3rem;
+}
+
+.hero .subtitle strong {
+  color: var(--text);
+  font-weight: 600;
 }
 
 .hero .lead {
-  max-width: 36rem;
-  margin: 0 auto;
+  margin: 0;
 }
 
-.facts {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin: 28px 0 0;
+.hero .note {
+  margin: 16px 0 0;
+}
+
+.hero .pronunciation {
+  margin-top: 4px;
+}
+
+/* Under the first button, only on a phone: Uair is a Mac app, and the button opens its App Store page. */
+
+.phone-note {
+  display: none;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+@media (max-width: 520px) {
+  .phone-note {
+    display: block;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding-top: 32px;
+    padding-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .hero-icon {
+    order: -1;
+    width: 96px;
+    height: 96px;
+  }
+}
+
+/* The cards: by day each is tinted with one project's colour as a calendar block is (15 % over Paper), by night it is
+   Paper and the colour is only in the drawing. The drawings use the calendar's own marks: blocks, dots and bars. */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  gap: 12px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.facts li {
-  padding: 4px 12px;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
+.cards li {
+  --card: color-mix(in srgb, var(--tone) 15%, var(--surface));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: none;
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.cards h2 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.cards svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.cards .track {
+  --tone: var(--project-indigo);
+}
+
+.cards .switch {
+  --tone: var(--project-pink);
+}
+
+.cards .forgot {
+  --tone: var(--project-amber);
+}
+
+.cards .import {
+  --tone: var(--project-emerald);
+}
+
+.cards .week {
+  --tone: var(--project-sky);
+}
+
+.cards .sheet {
+  --tone: var(--project-purple);
+}
+
+.cards svg .tone {
+  fill: var(--tone);
+}
+
+.cards svg .indigo {
+  fill: var(--project-indigo);
+}
+
+.cards svg .pink {
+  fill: var(--project-pink);
+}
+
+.cards svg .amber {
+  fill: var(--project-amber);
+}
+
+.cards svg .emerald {
+  fill: var(--project-emerald);
+}
+
+.cards svg .sky {
+  fill: var(--project-sky);
+}
+
+.cards svg .purple {
+  fill: var(--project-purple);
+}
+
+.cards svg path {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.cards svg .now,
+.cards svg .rule {
+  stroke: var(--text);
+}
+
+.cards svg .text {
+  stroke: var(--muted);
+  stroke-width: 4;
+  opacity: 0.45;
+}
+
+.cards svg .sum {
+  stroke: var(--tone);
+  stroke-width: 6;
+}
+
+.cards svg .plus {
+  stroke: var(--tone);
+}
+
+.cards svg .gap {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+
+@media (prefers-color-scheme: dark) {
+  .cards li {
+    --card: var(--surface);
+  }
+}
+
+/* The sample timesheet beside the export section is the PDF's detail on the web (DESIGN.md › Exported PDF): a Paper page, its
+   caption as quiet as the PDF's running line, the column headers in bold on the Stone band, a Hairline under each
+   row, the process under its project in Pencil, figures right-aligned and never wrapped, and the Total on the Stone
+   band under a Graphite rule. The band is Stone and the rule Graphite, so its pairs are the ground's, measured with
+   the rest. Below 520 px the description column goes, so the table fits a 375 px phone without scrolling sideways
+   and no text gets smaller than 14 px. */
+
+.sample {
+  padding: 16px 12px 12px;
+  border-radius: 12px;
   background: var(--surface);
+  text-align: left;
+}
+
+.sample table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.sample caption {
+  padding: 0 8px 10px;
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: 14px;
+  text-align: left;
+}
+
+.sample .period {
+  white-space: nowrap;
+}
+
+.sample th,
+.sample td {
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.sample thead th {
+  background: var(--bg);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sample tbody td {
+  border-bottom: 1px solid var(--rule);
+}
+
+.sample .process {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.sample .date,
+.sample .hours,
+.sample .duration {
+  white-space: nowrap;
+}
+
+.sample .hours,
+.sample .duration {
+  text-align: right;
+}
+
+.sample .total th,
+.sample .total td {
+  border-top: 2px solid var(--text);
+  background: var(--bg);
+  font-weight: 700;
+}
+
+.sample .total .duration {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+@media (max-width: 520px) {
+  .sample {
+    padding: 12px 8px 8px;
+  }
+
+  .sample .description {
+    display: none;
+  }
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 12px;
-  margin-top: 32px;
+  margin-top: 28px;
 }
+
+/* A secondary button is a Hover Wash fill; the download button is the one sage pill, as Start is in the app. */
 
 .button {
   display: inline-block;
   padding: 10px 20px;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: var(--surface);
+  border-radius: 7px;
+  background: var(--hover);
   color: var(--text);
   font-weight: 500;
   text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .button:hover {
-  border-color: var(--accent);
+  background-image: linear-gradient(var(--hover), var(--hover));
 }
 
 .button.primary {
-  border-color: var(--accent);
+  border-radius: 999px;
   background: var(--accent);
   color: var(--on-accent);
+  font-weight: 600;
 }
 
 .button.primary:hover {
-  border-color: var(--accent-text);
-  background: var(--accent-text);
+  filter: brightness(0.92);
 }
 
-.hero .pronunciation {
-  margin: 24px 0 0;
+/* The homepage's sections: tracking over the window, export beside its timesheet, projects and privacy in two columns,
+   and the trial on a Paper card with the second button. */
+
+.tracking,
+.export,
+.pair {
+  padding-top: 40px;
 }
 
-/* Homepage screenshots and the listing's sections */
-
-.shots {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
-  gap: 16px;
-  margin-bottom: 40px;
-}
-
-.shots figure {
+.tracking p,
+.export p,
+.pair p {
   margin: 0;
 }
 
-.intro {
-  max-width: 40rem;
-  margin: 0 auto 28px;
-  text-align: center;
+.tracking figure {
+  margin: 24px 0 0;
 }
 
-.grid .card h2 {
-  margin: 0 0 6px;
-  font-size: 1.05rem;
+.tracking img {
+  width: 100%;
+}
+
+.export {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  align-items: center;
+  gap: 24px 48px;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 48px;
+}
+
+.pair .link-line {
+  margin-top: 8px;
+}
+
+/* A link that stands on its own line, not in a sentence, is 24 px tall or more like the other targets. */
+
+.link-line a {
+  display: inline-block;
+  padding: 2px 0;
 }
 
 .closing {
-  max-width: 40rem;
-  margin: 28px auto 0;
-  text-align: center;
+  padding-top: 40px;
+}
+
+.closing .card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px 48px;
+}
+
+.closing p,
+.closing .actions {
+  margin: 0;
+}
+
+@media (max-width: 860px) {
+  .export,
+  .pair,
+  .closing .card {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* Page heading */
@@ -303,7 +679,7 @@ kbd {
 
 .page-head h1 {
   margin: 0;
-  font-size: clamp(2rem, 5vw, 2.6rem);
+  font-size: 36px;
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
@@ -311,10 +687,9 @@ kbd {
 .page-head .subtitle {
   margin: 8px 0 0;
   color: var(--muted);
-  font-size: 1.15rem;
 }
 
-/* Sections and cards */
+/* Sections and cards: a card is Paper on the Stone ground, set apart by space and the change of colour alone. */
 
 section {
   padding: 24px 0;
@@ -322,43 +697,26 @@ section {
 
 h2 {
   margin: 0 0 12px;
-  font-size: 1.35rem;
+  font-size: 22px;
+  font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.01em;
 }
 
 h3 {
   margin: 0 0 6px;
-  font-size: 1.05rem;
+  font-size: 17px;
+  font-weight: 600;
 }
 
 .card {
   padding: 24px;
-  border: 1px solid var(--rule);
-  border-radius: 16px;
+  border-radius: 12px;
   background: var(--surface);
-  box-shadow: var(--shadow);
 }
 
 .card > :last-child {
   margin-bottom: 0;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-  gap: 16px;
-}
-
-.grid .card p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-.section-title {
-  margin-bottom: 20px;
-  text-align: center;
 }
 
 .checks {
@@ -374,6 +732,8 @@ h3 {
   padding-left: 32px;
 }
 
+/* A Pencil tick, drawn by a mask so it takes the theme's colour. */
+
 .checks li::before {
   content: '';
   position: absolute;
@@ -381,18 +741,15 @@ h3 {
   top: 3px;
   width: 20px;
   height: 20px;
-  border-radius: 50%;
-  background: var(--accent)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+  background: var(--muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.5 3.5 6.5-8' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 20px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.5 3.5 6.5-8' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
     center / 20px no-repeat;
 }
 
-.muted {
-  color: var(--muted);
-}
-
 .note {
-  font-size: 0.94rem;
+  font-size: 15px;
   color: var(--muted);
 }
 
@@ -406,12 +763,21 @@ details:first-of-type {
   border-top: 1px solid var(--rule);
 }
 
+/* A question is a row: Hover Wash under the pointer, as a row in the app, reaching 8 px past the text on each side
+   so the text stays in line with the headings. */
+
 summary {
   position: relative;
-  padding: 16px 32px 16px 0;
+  margin: 0 -8px;
+  padding: 16px 40px 16px 8px;
+  border-radius: 7px;
   font-weight: 600;
   cursor: pointer;
   list-style: none;
+}
+
+summary:hover {
+  background: var(--hover);
 }
 
 summary::-webkit-details-marker {
@@ -421,10 +787,10 @@ summary::-webkit-details-marker {
 summary::after {
   content: '+';
   position: absolute;
-  right: 4px;
+  right: 12px;
   top: 12px;
   color: var(--muted);
-  font-size: 1.4rem;
+  font-size: 22px;
   font-weight: 400;
 }
 
@@ -435,6 +801,51 @@ details[open] summary::after {
 details > p {
   margin: 0 0 16px;
   color: var(--muted);
+}
+
+/* Support: its topics as Paper tiles that jump to their questions, and the ways to write at the end. A section
+   reached by a tile stops clear of the sticky header. */
+
+.topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 12px;
+  margin: 24px 0 16px;
+}
+
+.topics a {
+  display: block;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.topics a:hover {
+  background-image: linear-gradient(var(--hover), var(--hover));
+}
+
+.topics strong,
+.topics span {
+  display: block;
+}
+
+.topics strong {
+  font-weight: 600;
+}
+
+.topics span {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.support section {
+  scroll-margin-top: 56px;
+}
+
+.support .card .actions {
+  margin: 20px 0;
 }
 
 /* Policy text */
@@ -454,61 +865,68 @@ details > p {
   padding: 28px 0 40px;
   border-top: 1px solid var(--rule);
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: 14px;
 }
 
 .site-footer .wrap {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
   gap: 12px;
 }
 
+/* The footer's links wrap between links, never inside one, so a long one such as German's *Datenschutzerklärung (auf
+   Englisch)* moves to its own line whole. */
+
 .site-footer nav,
 .footer-links {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 0 20px;
 }
 
 .site-footer .languages {
   flex-wrap: wrap;
   justify-content: flex-start;
-  gap: 4px 16px;
+  gap: 0 16px;
   margin-top: 16px;
 }
 
 .site-footer a {
+  display: inline-block;
+  padding: 2px 0;
   color: var(--muted);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .site-footer a:hover {
   color: var(--text);
 }
 
+/* The language list marks its current language, in the footer and above Help's topics. */
+
+.languages a[aria-current='page'] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* The focus ring follows each control's own corners, so the download button keeps its pill when focused. */
+
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
-  border-radius: 4px;
 }
 
 @media (max-width: 520px) {
-  body {
-    font-size: 16px;
-  }
-
   .wrap {
     padding-left: 16px;
     padding-right: 16px;
   }
 
-  .hero {
-    padding-top: 48px;
-  }
-
-  .hero-icon {
-    width: 112px;
-    height: 112px;
+  .page-head {
+    padding-top: 40px;
   }
 
   .card {
@@ -516,10 +934,76 @@ details > p {
   }
 }
 
-/* Help screenshots */
+/* Help: the language list, the table of contents, the sections and their screenshots. */
+
+.help-languages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 16px;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.help-languages a {
+  display: inline-block;
+  padding: 2px 0;
+}
+
+.toc {
+  margin: 24px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--rule);
+}
+
+.toc h2 {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc a {
+  display: inline-block;
+  padding: 3px 0;
+  font-size: 15px;
+}
+
+.help-section {
+  padding: 28px 0 8px;
+  border-top: 1px solid var(--rule);
+}
+
+.help-section h2 {
+  margin-bottom: 10px;
+}
+
+.toc + .help-section {
+  margin-top: 24px;
+}
 
 figure {
   margin: 16px 0;
+}
+
+/* Help's screenshots open their full-size file: the pointer says so, and the frame turns Pencil under it. */
+
+figure a {
+  display: block;
+  border-radius: 8px;
+  cursor: zoom-in;
+}
+
+figure a:hover img {
+  border-color: var(--muted);
 }
 
 figure img {
@@ -533,5 +1017,5 @@ figure img {
 figcaption {
   margin-top: 8px;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 15px;
 }

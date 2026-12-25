@@ -7,6 +7,13 @@
     <meta name="description" content="Suivi des heures facturables" />
     <meta name="color-scheme" content="light dark" />
     <link rel="canonical" href="https://craigh94.github.io/uair/fr/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Uair · Feuille de temps et suivi des heures pour votre Mac" />
+    <meta property="og:description" content="Suivi des heures facturables" />
+    <meta property="og:url" content="https://craigh94.github.io/uair/fr/" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:image" content="https://craigh94.github.io/uair/images/home/fr-1.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="alternate" hreflang="en" href="https://craigh94.github.io/uair/" />
     <link rel="alternate" hreflang="de" href="https://craigh94.github.io/uair/de/" />
     <link rel="alternate" hreflang="fr" href="https://craigh94.github.io/uair/fr/" />
@@ -25,78 +32,220 @@
     <link rel="stylesheet" href="../style.css" />
   </head>
   <body>
-    <header class="site-header home-header">
+    <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="index.html"><img src="../images/favicon.png" alt="" />Uair</a>
-        <nav class="site-nav">
+        <a class="brand" href="index.html"
+          ><img src="../images/favicon.png" alt="" /><span class="brand-name">Uair</span></a
+        >
+        <nav class="site-nav" aria-label="Site">
           <a href="../help-fr.html">Aide</a>
-          <a href="../support.html" hreflang="en">Assistance (en anglais)</a>
-          <a href="../privacy.html" hreflang="en">Politique de confidentialité (en anglais)</a>
+          <a href="../support.html" hreflang="en"
+            >Assistance <span class="mark" aria-hidden="true">(EN)</span
+            ><span class="visually-hidden"> (en anglais)</span></a
+          >
+          <a href="../privacy.html" hreflang="en"
+            >Confidentialité <span class="mark" aria-hidden="true">(EN)</span
+            ><span class="visually-hidden"> (en anglais)</span></a
+          >
         </nav>
       </div>
     </header>
     <main>
       <div class="wrap hero">
-        <img class="hero-icon" src="../images/icon-512.png" alt="" />
-        <h1>Uair</h1>
-        <p class="subtitle">Feuille de temps</p>
-        <p class="lead">
-          Faites de vos heures une feuille de temps vérifiable par votre client : un PDF pour lui, Excel pour vous. 14
-          jours offerts, puis un seul achat. Sans abonnement ni compte.
-        </p>
-        <div class="actions">
-          <a class="button primary" href="https://apps.apple.com/app/id6817357562">Télécharger dans le Mac App Store</a>
+        <div>
+          <p class="subtitle"><strong>Uair</strong> · Feuille de temps</p>
+          <h1>Faites de vos heures une feuille de temps vérifiable par votre client</h1>
+          <p class="lead">
+            Un PDF pour lui, Excel pour vous. 14 jours offerts, puis un seul achat. Sans abonnement ni compte.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="https://apps.apple.com/app/id6817357562"
+              >Télécharger dans le Mac App Store</a
+            >
+          </div>
+          <p class="phone-note">Uair est une app pour Mac. Le bouton ci-dessus ouvre sa page sur l’App Store.</p>
+          <p class="note">Puce Apple · macOS 13 ou version ultérieure</p>
+          <p class="note pronunciation">
+            Uair se prononce « aou-eur », comme l’anglais « hour », et veut dire « heure » en gaélique écossais.
+          </p>
         </div>
-        <ul class="facts">
-          <li>macOS 13 ou version ultérieure</li>
-          <li>Essai gratuit de 14 jours</li>
-          <li>Paiement unique, sans abonnement</li>
-          <li>12 langues</li>
-        </ul>
-        <p class="note pronunciation">
-          Uair se prononce « aou-eur », comme l’anglais « hour », et veut dire « heure » en gaélique écossais.
-        </p>
+        <img class="hero-icon" src="../images/icon-512.png" width="224" height="224" alt="" />
       </div>
-      <section class="wrap">
-        <p class="intro">
-          Suivez chaque heure facturable sur votre Mac et faites-en une feuille de temps que votre client peut vérifier
-          : un PDF à joindre à votre facture, et un classeur Excel qui montre d’où vient chaque total.
+      <section class="wrap" aria-label="Feuille de temps">
+        <ul class="cards">
+          <li class="track">
+            <h2>Chaque heure facturable, d’un clic</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <path class="track" d="M0 24L288 24" />
+              <rect class="tone" x="0" y="8" width="204" height="32" rx="4" />
+              <path class="now" d="M212 2L212 46" />
+            </svg>
+          </li>
+          <li class="switch">
+            <h2>Changez de tâche sans changer de fenêtre</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <rect class="pink" x="0" y="8" width="62" height="32" rx="4" />
+              <rect class="indigo" x="66" y="8" width="34" height="32" rx="4" />
+              <rect class="emerald" x="104" y="8" width="78" height="32" rx="4" />
+              <rect class="pink" x="186" y="8" width="28" height="32" rx="4" />
+              <rect class="sky" x="218" y="8" width="70" height="32" rx="4" />
+            </svg>
+          </li>
+          <li class="forgot">
+            <h2>Temps oublié ? Ajoutez-le au calendrier</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <rect class="tone" x="0" y="8" width="88" height="32" rx="4" />
+              <rect class="gap" x="93" y="9" width="86" height="30" rx="4" />
+              <path class="plus" d="M136 17L136 31" />
+              <path class="plus" d="M129 24L143 24" />
+              <rect class="tone" x="184" y="8" width="104" height="32" rx="4" />
+            </svg>
+          </li>
+          <li class="import">
+            <h2>Importez votre liste de projets d’Excel</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <circle class="emerald" cx="4" cy="6" r="4" />
+              <path class="text" d="M18 6L100 6" />
+              <circle class="amber" cx="150" cy="6" r="4" />
+              <path class="text" d="M164 6L268 6" />
+              <circle class="purple" cx="4" cy="24" r="4" />
+              <path class="text" d="M18 24L78 24" />
+              <circle class="sky" cx="150" cy="24" r="4" />
+              <path class="text" d="M164 24L254 24" />
+              <circle class="pink" cx="4" cy="42" r="4" />
+              <path class="text" d="M18 42L116 42" />
+              <circle class="indigo" cx="150" cy="42" r="4" />
+              <path class="text" d="M164 42L232 42" />
+            </svg>
+          </li>
+          <li class="week">
+            <h2>Votre semaine, prête pour le client</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <rect class="tone" x="0" y="16" width="36" height="30" rx="4" />
+              <path class="track" d="M0 47L36 47" />
+              <rect class="tone" x="42" y="8" width="36" height="38" rx="4" />
+              <path class="track" d="M42 47L78 47" />
+              <rect class="tone" x="84" y="22" width="36" height="24" rx="4" />
+              <path class="track" d="M84 47L120 47" />
+              <rect class="tone" x="126" y="4" width="36" height="42" rx="4" />
+              <path class="track" d="M126 47L162 47" />
+              <rect class="tone" x="168" y="13" width="36" height="33" rx="4" />
+              <path class="track" d="M168 47L204 47" />
+              <path class="track" d="M210 47L246 47" />
+              <path class="track" d="M252 47L288 47" />
+            </svg>
+          </li>
+          <li class="sheet">
+            <h2>Ou en feuille de calcul, totaux compris</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <path class="text" d="M0 6L120 6" />
+              <path class="text" d="M176 6L206 6" />
+              <path class="text" d="M252 6L288 6" />
+              <path class="text" d="M0 20L92 20" />
+              <path class="text" d="M176 20L206 20" />
+              <path class="text" d="M252 20L288 20" />
+              <path class="rule" d="M0 31L288 31" />
+              <path class="sum" d="M0 42L58 42" />
+              <path class="sum" d="M244 42L288 42" />
+            </svg>
+          </li>
+        </ul>
+      </section>
+      <section class="wrap tracking">
+        <h2>Changez de tâche sans perdre le fil</h2>
+        <p>
+          Lancez un minuteur depuis la barre des menus, ou épinglez vos minuteurs les plus utilisés au mini-minuteur,
+          qui reste au-dessus de vos fenêtres telle une bonne conscience polie. Minuteur oublié après un appel ? Ajoutez
+          le temps dans le calendrier. Faites glisser une session pour la déplacer, ou ses bords pour corriger les
+          heures.
         </p>
-        <div class="grid">
-          <div class="card">
-            <h2>Reprenez la liste de projets que vous avez déjà</h2>
-            <p>
-              Importez vos projets et activités, avec leurs numéros et taux horaires, depuis Excel ou CSV. Associez les
-              colonnes et vérifiez l’aperçu avant d’enregistrer. Suivez le travail facturable et non facturable côte à
-              côte. Un nouveau taux s’applique à partir de sa date, et le travail passé garde l’ancien.
-            </p>
-          </div>
-          <div class="card">
-            <h2>Changez de tâche sans perdre le fil</h2>
-            <p>
-              Lancez un minuteur depuis la barre des menus, ou épinglez vos minuteurs les plus utilisés au
-              mini-minuteur, qui reste au-dessus de vos fenêtres telle une bonne conscience polie. Minuteur oublié après
-              un appel ? Ajoutez le temps dans le calendrier. Faites glisser une session pour la déplacer, ou ses bords
-              pour corriger les heures.
-            </p>
-          </div>
-          <div class="card">
-            <h2>N’envoyez que les heures dont votre client a besoin</h2>
-            <p>
-              Choisissez les projets et la période. Donnez à votre client un détail par jour, ou chaque session avec sa
-              description du travail. Le PDF s’ouvre sur un récapitulatif des heures et des montants, et le classeur
-              Excel contient les totaux par projet et le détail jour par jour. Vous pouvez aussi exporter en CSV, ou
-              copier les lignes dans un tableur.
-            </p>
-          </div>
-          <div class="card">
-            <h2>Vos feuilles de temps restent sur votre Mac</h2>
-            <p>
-              Uair fonctionne hors ligne, ne demande aucun compte Uair et ne collecte aucune donnée d’analyse. Il crée
-              chaque jour une sauvegarde sur votre Mac.
-            </p>
-          </div>
-          <div class="card">
+        <figure>
+          <a href="../images/help/fr-calendar.png">
+            <img
+              src="../images/help/fr-calendar.png"
+              alt="La fenêtre d’Uair : un minuteur en cours au-dessus de la semaine dans le calendrier"
+              width="1440"
+              height="900"
+              loading="lazy"
+            />
+          </a>
+        </figure>
+      </section>
+      <section class="wrap export">
+        <div>
+          <h2>N’envoyez que les heures dont votre client a besoin</h2>
+          <p>
+            Choisissez les projets et la période. Donnez à votre client un détail par jour, ou chaque session avec sa
+            description du travail. Le PDF s’ouvre sur un récapitulatif des heures et des montants, et le classeur Excel
+            contient les totaux par projet et le détail jour par jour. Vous pouvez aussi exporter en CSV, ou copier les
+            lignes dans un tableur.
+          </p>
+        </div>
+        <div class="sample">
+          <table>
+            <caption>
+              Exemple de feuille de temps ·
+              <span class="period">septembre 2026</span>
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Projet / activité</th>
+                <th scope="col" class="description">Description</th>
+                <th scope="col" class="hours">Heures</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="date">28 sept.</td>
+                <td lang="en">ALP-104 · Alpenblick <span class="process">Development</span></td>
+                <td class="description" lang="en">Checkout flow</td>
+                <td class="hours">2,57</td>
+              </tr>
+              <tr>
+                <td class="date">29 sept.</td>
+                <td lang="en">ALP-104 · Alpenblick <span class="process">Design</span></td>
+                <td class="description" lang="en">Landing page mockups</td>
+                <td class="hours">3,13</td>
+              </tr>
+              <tr>
+                <td class="date">30 sept.</td>
+                <td lang="en">ALP-104 · Alpenblick <span class="process">Testing</span></td>
+                <td class="description" lang="en">UAT support</td>
+                <td class="hours">0,73</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr class="total">
+                <th scope="row" colspan="2">Total</th>
+                <td class="description duration">6 h 26 min</td>
+                <td class="hours">6,43</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+      <section class="wrap pair">
+        <div>
+          <h2>Reprenez la liste de projets que vous avez déjà</h2>
+          <p>
+            Importez vos projets et activités, avec leurs numéros et taux horaires, depuis Excel ou CSV. Associez les
+            colonnes et vérifiez l’aperçu avant d’enregistrer. Suivez le travail facturable et non facturable côte à
+            côte. Un nouveau taux s’applique à partir de sa date, et le travail passé garde l’ancien.
+          </p>
+        </div>
+        <div>
+          <h2>Vos feuilles de temps restent sur votre Mac</h2>
+          <p>
+            Uair fonctionne hors ligne, ne demande aucun compte Uair et ne collecte aucune donnée d’analyse. Il crée
+            chaque jour une sauvegarde sur votre Mac.
+          </p>
+          <p class="link-line"><a href="../privacy.html" hreflang="en">Politique de confidentialité (en anglais)</a></p>
+        </div>
+      </section>
+      <section class="wrap closing">
+        <div class="card">
+          <div>
             <h2>Essayez-le sur un vrai projet</h2>
             <p>
               Enregistrez et exportez votre temps gratuitement pendant 14 jours. L’essai se termine sans frais. Un achat
@@ -104,11 +253,12 @@
               toujours consulter et exporter vos heures, et vos données restent intactes.
             </p>
           </div>
+          <div class="actions">
+            <a class="button primary" href="https://apps.apple.com/app/id6817357562"
+              >Télécharger dans le Mac App Store</a
+            >
+          </div>
         </div>
-        <p class="note closing">
-          Uair existe en anglais, en allemand, en français, en espagnol, en portugais (Brésil et Portugal), en italien,
-          en néerlandais, en suédois, en danois, en norvégien bokmål et en polonais.
-        </p>
       </section>
     </main>
     <footer class="site-footer">

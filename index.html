@@ -27,6 +27,13 @@
     <meta name="description" content="Billable hours for freelancers" />
     <meta name="color-scheme" content="light dark" />
     <link rel="canonical" href="https://craigh94.github.io/uair/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Uair · Timesheet and time tracker for your Mac" />
+    <meta property="og:description" content="Billable hours for freelancers" />
+    <meta property="og:url" content="https://craigh94.github.io/uair/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://craigh94.github.io/uair/images/home/en-1.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="alternate" hreflang="en" href="https://craigh94.github.io/uair/" />
     <link rel="alternate" hreflang="de" href="https://craigh94.github.io/uair/de/" />
     <link rel="alternate" hreflang="fr" href="https://craigh94.github.io/uair/fr/" />
@@ -45,75 +52,207 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header class="site-header home-header">
+    <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="index.html"><img src="images/favicon.png" alt="" />Uair</a>
-        <nav class="site-nav">
+        <a class="brand" href="index.html"
+          ><img src="images/favicon.png" alt="" /><span class="brand-name">Uair</span></a
+        >
+        <nav class="site-nav" aria-label="Site">
           <a href="help.html">Help</a>
           <a href="support.html">Support</a>
-          <a href="privacy.html">Privacy Policy</a>
+          <a href="privacy.html">Privacy</a>
         </nav>
       </div>
     </header>
     <main>
       <div class="wrap hero">
-        <img class="hero-icon" src="images/icon-512.png" alt="" />
-        <h1>Uair</h1>
-        <p class="subtitle">Timesheet &amp; Time Tracker</p>
-        <p class="lead">
-          Turn tracked hours into a timesheet your client can check: a PDF for them, an Excel workbook for you. Free for
-          14 days, then pay once. No subscription, no sign-up.
-        </p>
-        <div class="actions">
-          <a class="button primary" href="https://apps.apple.com/app/id6817357562">Download on the Mac App Store</a>
+        <div>
+          <p class="subtitle"><strong>Uair</strong> · Timesheet &amp; Time Tracker</p>
+          <h1>Turn tracked hours into a timesheet your client can check</h1>
+          <p class="lead">
+            A PDF for them, an Excel workbook for you. Free for 14 days, then pay once. No subscription, no sign-up.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="https://apps.apple.com/app/id6817357562">Download on the Mac App Store</a>
+          </div>
+          <p class="phone-note">Uair is a Mac app. The button above opens its App Store page.</p>
+          <p class="note">Apple silicon · macOS 13 or later</p>
+          <p class="note pronunciation">Uair is said OW-er, like hour, which is what it means in Scottish Gaelic.</p>
         </div>
-        <ul class="facts">
-          <li>macOS 13 or later</li>
-          <li>Free to try for 14 days</li>
-          <li>Pay once, no subscription</li>
-          <li>12 languages</li>
-        </ul>
-        <p class="note pronunciation">Uair is said OW-er, like hour, which is what it means in Scottish Gaelic.</p>
+        <img class="hero-icon" src="images/icon-512.png" width="224" height="224" alt="" />
       </div>
-      <section class="wrap">
-        <p class="intro">
-          Track every billable hour on your Mac and turn it into a timesheet your client can check: a PDF to attach to
-          your invoice, and an Excel workbook that shows how each total was reached.
+      <section class="wrap" aria-label="Timesheet &amp; Time Tracker">
+        <ul class="cards">
+          <li class="track">
+            <h2>Track every client hour in one click</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <path class="track" d="M0 24L288 24" />
+              <rect class="tone" x="0" y="8" width="204" height="32" rx="4" />
+              <path class="now" d="M212 2L212 46" />
+            </svg>
+          </li>
+          <li class="switch">
+            <h2>Switch tasks without switching windows</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <rect class="pink" x="0" y="8" width="62" height="32" rx="4" />
+              <rect class="indigo" x="66" y="8" width="34" height="32" rx="4" />
+              <rect class="emerald" x="104" y="8" width="78" height="32" rx="4" />
+              <rect class="pink" x="186" y="8" width="28" height="32" rx="4" />
+              <rect class="sky" x="218" y="8" width="70" height="32" rx="4" />
+            </svg>
+          </li>
+          <li class="forgot">
+            <h2>Forgot a timer? Add it in the calendar</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <rect class="tone" x="0" y="8" width="88" height="32" rx="4" />
+              <rect class="gap" x="93" y="9" width="86" height="30" rx="4" />
+              <path class="plus" d="M136 17L136 31" />
+              <path class="plus" d="M129 24L143 24" />
+              <rect class="tone" x="184" y="8" width="104" height="32" rx="4" />
+            </svg>
+          </li>
+          <li class="import">
+            <h2>Bring your project list from Excel</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <circle class="emerald" cx="4" cy="6" r="4" />
+              <path class="text" d="M18 6L100 6" />
+              <circle class="amber" cx="150" cy="6" r="4" />
+              <path class="text" d="M164 6L268 6" />
+              <circle class="purple" cx="4" cy="24" r="4" />
+              <path class="text" d="M18 24L78 24" />
+              <circle class="sky" cx="150" cy="24" r="4" />
+              <path class="text" d="M164 24L254 24" />
+              <circle class="pink" cx="4" cy="42" r="4" />
+              <path class="text" d="M18 42L116 42" />
+              <circle class="indigo" cx="150" cy="42" r="4" />
+              <path class="text" d="M164 42L232 42" />
+            </svg>
+          </li>
+          <li class="week">
+            <h2>Your week, as a client-ready timesheet</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <rect class="tone" x="0" y="16" width="36" height="30" rx="4" />
+              <path class="track" d="M0 47L36 47" />
+              <rect class="tone" x="42" y="8" width="36" height="38" rx="4" />
+              <path class="track" d="M42 47L78 47" />
+              <rect class="tone" x="84" y="22" width="36" height="24" rx="4" />
+              <path class="track" d="M84 47L120 47" />
+              <rect class="tone" x="126" y="4" width="36" height="42" rx="4" />
+              <path class="track" d="M126 47L162 47" />
+              <rect class="tone" x="168" y="13" width="36" height="33" rx="4" />
+              <path class="track" d="M168 47L204 47" />
+              <path class="track" d="M210 47L246 47" />
+              <path class="track" d="M252 47L288 47" />
+            </svg>
+          </li>
+          <li class="sheet">
+            <h2>Or as a spreadsheet, totals included</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <path class="text" d="M0 6L120 6" />
+              <path class="text" d="M176 6L206 6" />
+              <path class="text" d="M252 6L288 6" />
+              <path class="text" d="M0 20L92 20" />
+              <path class="text" d="M176 20L206 20" />
+              <path class="text" d="M252 20L288 20" />
+              <path class="rule" d="M0 31L288 31" />
+              <path class="sum" d="M0 42L58 42" />
+              <path class="sum" d="M244 42L288 42" />
+            </svg>
+          </li>
+        </ul>
+      </section>
+      <section class="wrap tracking">
+        <h2>Keep up when work switches</h2>
+        <p>
+          Start a timer from the menu bar or pin the timers you use most to the floating mini timer. Forgot to start
+          after a call? Add the missing time directly in the calendar. Drag a session to move it or adjust its edges to
+          correct the hours.
         </p>
-        <div class="grid">
-          <div class="card">
-            <h2>Use the project list you already have</h2>
-            <p>
-              Import project names, codes and hourly rates from Excel or CSV. Match the columns and preview the changes
-              before saving. Track billable and non-billable work side by side. When your rate changes, set the date it
-              takes effect so earlier work keeps its original rate.
-            </p>
-          </div>
-          <div class="card">
-            <h2>Keep up when work switches</h2>
-            <p>
-              Start a timer from the menu bar or pin the timers you use most to the floating mini timer. Forgot to start
-              after a call? Add the missing time directly in the calendar. Drag a session to move it or adjust its edges
-              to correct the hours.
-            </p>
-          </div>
-          <div class="card">
-            <h2>Send just the hours your client needs</h2>
-            <p>
-              Choose the projects and dates to include. Give your client a daily breakdown or list each work session
-              with its description. The PDF opens with a summary of hours and amounts. The Excel workbook includes
-              project totals and a day-by-day breakdown. You can also export CSV or copy the rows to paste into a
-              spreadsheet.
-            </p>
-          </div>
-          <div class="card">
-            <h2>Your timesheets stay on your Mac</h2>
-            <p>
-              Uair works offline, requires no Uair account and collects no analytics. It keeps daily backups on your
-              Mac.
-            </p>
-          </div>
-          <div class="card">
+        <figure>
+          <a href="images/help/en-calendar.png">
+            <img
+              src="images/help/en-calendar.png"
+              alt="Uair’s window: a running timer above the week in the calendar"
+              width="1440"
+              height="900"
+              loading="lazy"
+            />
+          </a>
+        </figure>
+      </section>
+      <section class="wrap export">
+        <div>
+          <h2>Send just the hours your client needs</h2>
+          <p>
+            Choose the projects and dates to include. Give your client a daily breakdown or list each work session with
+            its description. The PDF opens with a summary of hours and amounts. The Excel workbook includes project
+            totals and a day-by-day breakdown. You can also export CSV or copy the rows to paste into a spreadsheet.
+          </p>
+        </div>
+        <div class="sample">
+          <table>
+            <caption>
+              Sample timesheet ·
+              <span class="period">September 2026</span>
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Project / process</th>
+                <th scope="col" class="description">Description</th>
+                <th scope="col" class="hours">Hours</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="date">Sep 28</td>
+                <td>ALP-104 · Alpenblick <span class="process">Development</span></td>
+                <td class="description">Checkout flow</td>
+                <td class="hours">2.57</td>
+              </tr>
+              <tr>
+                <td class="date">Sep 29</td>
+                <td>ALP-104 · Alpenblick <span class="process">Design</span></td>
+                <td class="description">Landing page mockups</td>
+                <td class="hours">3.13</td>
+              </tr>
+              <tr>
+                <td class="date">Sep 30</td>
+                <td>ALP-104 · Alpenblick <span class="process">Testing</span></td>
+                <td class="description">UAT support</td>
+                <td class="hours">0.73</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr class="total">
+                <th scope="row" colspan="2">Total</th>
+                <td class="description duration">6h 26m</td>
+                <td class="hours">6.43</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+      <section class="wrap pair">
+        <div>
+          <h2>Use the project list you already have</h2>
+          <p>
+            Import project names, codes and hourly rates from Excel or CSV. Match the columns and preview the changes
+            before saving. Track billable and non-billable work side by side. When your rate changes, set the date it
+            takes effect so earlier work keeps its original rate.
+          </p>
+        </div>
+        <div>
+          <h2>Your timesheets stay on your Mac</h2>
+          <p>
+            Uair works offline, requires no Uair account and collects no analytics. It keeps daily backups on your Mac.
+          </p>
+          <p class="link-line"><a href="privacy.html">Privacy Policy</a></p>
+        </div>
+      </section>
+      <section class="wrap closing">
+        <div class="card">
+          <div>
             <h2>Try it on a real project</h2>
             <p>
               Record and export time free for 14 days. The trial ends without a charge. A one-time purchase lets you
@@ -121,11 +260,10 @@
               you’ve logged.
             </p>
           </div>
+          <div class="actions">
+            <a class="button primary" href="https://apps.apple.com/app/id6817357562">Download on the Mac App Store</a>
+          </div>
         </div>
-        <p class="note closing">
-          Available in English, German, French, Spanish, Brazilian Portuguese, European Portuguese, Italian, Dutch,
-          Swedish, Danish, Norwegian Bokmål and Polish.
-        </p>
       </section>
     </main>
     <footer class="site-footer">

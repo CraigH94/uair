@@ -4,7 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Uair Support</title>
-    <meta name="description" content="Help with Uair, the time tracker and timesheet for macOS." />
+    <meta
+      name="description"
+      content="Answers about timers, exports, your data and your purchase in Uair, the time tracker and timesheet for macOS."
+    />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/png" href="images/favicon.png" />
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
@@ -13,40 +16,156 @@
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="index.html"><img src="images/favicon.png" alt="" />Uair</a>
+        <a class="brand" href="index.html"
+          ><img src="images/favicon.png" alt="" /><span class="brand-name">Uair</span></a
+        >
         <nav class="site-nav" aria-label="Site">
           <a href="help.html">Help</a>
           <a href="support.html" aria-current="page">Support</a>
+          <a href="privacy.html">Privacy</a>
         </nav>
       </div>
     </header>
 
-    <main class="wrap narrow">
+    <main class="wrap narrow support">
       <div class="page-head">
         <h1>Support</h1>
-        <p class="subtitle">Questions, problems and ideas for Uair.</p>
+        <p class="subtitle">
+          Find your problem below, or <a href="#contact">write to us</a>. New to Uair? Start with
+          <a href="help.html">Help</a>.
+        </p>
       </div>
-
-      <section>
-        <div class="card">
-          <h2>Get help</h2>
+      <nav class="topics" aria-label="Topics">
+        <a href="#tracking"><strong>Tracking time</strong><span>Timers that stopped, time you forgot</span></a>
+        <a href="#exporting"
+          ><strong>Exporting and importing</strong><span>Missing hours, totals, project lists</span></a
+        >
+        <a href="#data"><strong>Your data</strong><span>Where it is, backups, a new Mac</span></a>
+        <a href="#purchase"><strong>Trial and purchase</strong><span>The trial, restoring, refunds</span></a>
+      </nav>
+      <section id="tracking">
+        <h2>Tracking time</h2>
+        <details>
+          <summary>My timer stopped by itself</summary>
           <p>
-            To report a problem, ask a question or suggest a feature, open an issue on GitHub. A free GitHub account is
-            needed. Please include your macOS version, your Uair version (Uair → About Uair) and the steps that lead to
-            the problem.
+            Sleep stops the timer at once, and so does locking the screen while
+            <strong>Stop when screen locks</strong> is on in Settings → General. Quitting Uair, logging out and shutting
+            down stop it too. The time up to then is saved, unless the session was shorter than the minimum session
+            length. After sleep or a lock, choose <strong>Resume timer</strong> to carry on.
+            <a href="help.html#away">More about time away</a>
           </p>
+        </details>
+        <details>
+          <summary>I forgot to start a timer</summary>
           <p>
-            <a class="button primary" href="https://github.com/CraigH94/uair/issues">Open an issue on GitHub</a>
+            Choose Timer → Add time… and set the day, start and end, or click an empty part of a day in the calendar. If
+            the timer is already running, Timer → Change start time… moves its start back.
+            <a href="help.html#edit-time">More about adding time</a>
           </p>
-          <p class="note">
-            Issues are public. Don't post personal information, and don't attach your data file or timesheets. If a
-            problem depends on your data, say so and we'll find a way to reproduce it.
+        </details>
+        <details>
+          <summary>I left a timer running</summary>
+          <p>
+            Stop it, then open the entry in List, choose <strong>Edit session</strong> and correct its end. In the
+            calendar you can drag the block’s bottom edge instead. <kbd>⌘Z</kbd> undoes either.
+            <a href="help.html#edit-time">More about correcting time</a>
           </p>
-        </div>
+        </details>
+        <details>
+          <summary>A short session is missing</summary>
+          <p>
+            Uair drops sessions shorter than the minimum session length, which is 60 seconds at first. Change it in
+            Settings → General.
+          </p>
+        </details>
+        <details>
+          <summary>Added or edited time is refused</summary>
+          <p>
+            Two sessions can’t overlap, a session has to stay within its day, and it can’t end later than now. The
+            message says which rule applies. A running session can be edited once it stops.
+          </p>
+        </details>
+        <details>
+          <summary>I closed the window. Is Uair still counting?</summary>
+          <p>
+            Yes. Closing the window doesn’t stop the timer: Uair stays in the menu bar and the Dock, or shrinks to the
+            mini timer if <strong>Mini timer on close</strong> is on. Quitting stops the timer and saves its time.
+            <a href="help.html#mini-timer">More about the mini timer</a>
+          </p>
+        </details>
       </section>
-
-      <section>
-        <h2>Your purchase</h2>
+      <section id="exporting">
+        <h2>Exporting and importing</h2>
+        <details>
+          <summary>Some hours are missing from my export</summary>
+          <p>
+            Check that the dates cover the work and that its project is ticked. A running session isn’t included until
+            you stop the timer. <a href="help.html#export">More about exporting</a>
+          </p>
+        </details>
+        <details>
+          <summary>The rows don’t add up exactly to the total</summary>
+          <p>
+            Hours are shown to two decimals, while the total is worked out from the exact time, so they can differ by a
+            hundredth or so.
+          </p>
+        </details>
+        <details>
+          <summary>The hours are higher than what I tracked</summary>
+          <p>
+            Rounding is on. It rounds each row up to the next 5, 6, 15 or 30 minutes. Turn it off, or change the step,
+            in Settings → Export.
+          </p>
+        </details>
+        <details>
+          <summary>My project list won’t import</summary>
+          <p>
+            Uair reads Excel (.xlsx), CSV and .txt files, and needs a column with the project’s name or number. Save an
+            older .xls file as .xlsx first. You match the columns and see a preview before anything is saved.
+            <a href="help.html#import">More about importing</a>
+          </p>
+        </details>
+      </section>
+      <section id="data">
+        <h2>Your data</h2>
+        <details>
+          <summary>Where is my data?</summary>
+          <p>
+            On your Mac, in <code>~/Library/Containers/io.github.craigh94.uair</code>. Settings → Data → Open data
+            folder shows it. Nothing is sent to us, so we can’t see or recover it for you. The
+            <a href="privacy.html">Privacy Policy</a> has the details.
+          </p>
+        </details>
+        <details>
+          <summary>How do I get back something I deleted?</summary>
+          <p>
+            Press <kbd>⌘Z</kbd> first. If that’s no longer possible, Settings → Data → Restore from backup… lists the
+            daily backups of the last 14 days you used Uair. Your current data is backed up before it’s replaced.
+            <a href="help.html#backups">More about restoring</a>
+          </p>
+        </details>
+        <details>
+          <summary>How do I move to a new Mac?</summary>
+          <p>
+            Stop the timer, then choose Settings → Data → Open data folder and copy <code>data.json</code> to the new
+            Mac. There, choose Settings → Data → Restore from file… and pick the copy. Your projects with their rates,
+            timers and sessions come with it. Settings, such as the default rate, don’t, so set those again.
+          </p>
+        </details>
+        <details>
+          <summary>Does Uair sync between Macs?</summary>
+          <p>No. Uair works offline and keeps its data on one Mac.</p>
+        </details>
+        <details>
+          <summary>How do I delete everything?</summary>
+          <p>
+            Quit Uair, delete the app, and move the folder <code>~/Library/Containers/io.github.craigh94.uair</code> to
+            the Trash. Export what you want to keep first.
+          </p>
+        </details>
+      </section>
+      <section id="purchase">
+        <h2>Trial and purchase</h2>
         <details>
           <summary>How does the free trial work?</summary>
           <p>
@@ -57,8 +176,8 @@
         <details>
           <summary>What does the unlock cost?</summary>
           <p>
-            A one-time purchase of CHF 10 in Switzerland. The App Store shows the price in your country. There's no
-            subscription, so there's nothing to cancel.
+            It’s a one-time purchase. The <a href="https://apps.apple.com/app/id6817357562">App Store page</a> and
+            Settings → Purchase show the price in your country. There’s no subscription, so there’s nothing to cancel.
           </p>
         </details>
         <details>
@@ -71,26 +190,50 @@
         <details>
           <summary>How do I restore my purchase on another Mac?</summary>
           <p>
-            Sign in to the App Store with the same Apple Account, then use <em>Restore purchases</em> in Uair's Settings
-            → Purchase.
+            Sign in to the App Store with the same Apple Account, then choose <strong>Restore purchases</strong> in
+            Settings → Purchase.
           </p>
         </details>
         <details>
           <summary>How do I get a refund?</summary>
           <p>
-            Refunds are handled by Apple at
-            <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. We can't issue refunds ourselves.
+            Apple handles refunds at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. We can’t
+            issue them ourselves.
           </p>
         </details>
       </section>
-
-      <section>
-        <h2>Your data</h2>
-        <p>
-          Uair stores everything on your Mac, in <code>~/Library/Containers/io.github.craigh94.uair</code>, and keeps
-          daily backups there. To take your data elsewhere, export it as CSV or Excel with File → Export timesheet…
-          (<kbd>⌘E</kbd>). See the <a href="privacy.html">Privacy Policy</a> for details.
-        </p>
+      <section id="contact">
+        <div class="card">
+          <h2>Write to us</h2>
+          <p>
+            Support is on GitHub, where you need a free account. Each button opens a form that already asks for what we
+            need to know.
+          </p>
+          <div class="actions">
+            <a
+              class="button"
+              href="https://github.com/CraigH94/uair/issues/new?title=Problem%3A%20&amp;body=What%20happened%3A%0A%0A%0AWhat%20I%20expected%3A%0A%0A%0ASteps%20that%20led%20to%20it%3A%0A1.%20%0A2.%20%0A%0A---%0AmacOS%20version%20%28Apple%20menu%20%3E%20About%20This%20Mac%29%3A%20%0AUair%20version%20%28Uair%20%3E%20About%20Uair%29%3A%20%0A%0AThis%20issue%20is%20public%3A%20please%20leave%20out%20personal%20information%2C%20your%20data%20file%20and%20your%20timesheets."
+              >Report a problem</a
+            >
+            <a
+              class="button"
+              href="https://github.com/CraigH94/uair/issues/new?title=Question%3A%20&amp;body=My%20question%3A%0A%0A%0A%0A---%0AmacOS%20version%20%28Apple%20menu%20%3E%20About%20This%20Mac%29%3A%20%0AUair%20version%20%28Uair%20%3E%20About%20Uair%29%3A%20%0A%0AThis%20issue%20is%20public%3A%20please%20leave%20out%20personal%20information%2C%20your%20data%20file%20and%20your%20timesheets."
+              >Ask a question</a
+            >
+            <a
+              class="button"
+              href="https://github.com/CraigH94/uair/issues/new?title=Idea%3A%20&amp;body=What%20I%27d%20like%20to%20do%3A%0A%0A%0AHow%20I%20do%20it%20today%3A%0A%0A%0A%0A---%0AmacOS%20version%20%28Apple%20menu%20%3E%20About%20This%20Mac%29%3A%20%0AUair%20version%20%28Uair%20%3E%20About%20Uair%29%3A%20%0A%0AThis%20issue%20is%20public%3A%20please%20leave%20out%20personal%20information%2C%20your%20data%20file%20and%20your%20timesheets."
+              >Suggest an idea</a
+            >
+          </div>
+          <p class="note">
+            Issues are public. Don’t post personal information, and don’t attach your data file or timesheets. If a
+            problem depends on your data, say so and we’ll find a way to reproduce it.
+          </p>
+          <p class="link-line">
+            <a href="https://github.com/CraigH94/uair/issues?q=is%3Aissue">See what others have asked</a>
+          </p>
+        </div>
       </section>
     </main>
 
@@ -99,7 +242,7 @@
         <span>© 2026 Uair</span>
         <nav aria-label="Footer">
           <a href="help.html">Help</a>
-          <a href="support.html">Support</a>
+          <a href="support.html" aria-current="page">Support</a>
           <a href="privacy.html">Privacy Policy</a>
         </nav>
       </div>

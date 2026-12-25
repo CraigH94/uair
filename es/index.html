@@ -7,6 +7,13 @@
     <meta name="description" content="Horas por cliente y proyecto" />
     <meta name="color-scheme" content="light dark" />
     <link rel="canonical" href="https://craigh94.github.io/uair/es/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Uair · Hoja de horas y registro de tiempo para tu Mac" />
+    <meta property="og:description" content="Horas por cliente y proyecto" />
+    <meta property="og:url" content="https://craigh94.github.io/uair/es/" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:image" content="https://craigh94.github.io/uair/images/home/en-1.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="alternate" hreflang="en" href="https://craigh94.github.io/uair/" />
     <link rel="alternate" hreflang="de" href="https://craigh94.github.io/uair/de/" />
     <link rel="alternate" hreflang="fr" href="https://craigh94.github.io/uair/fr/" />
@@ -25,71 +32,213 @@
     <link rel="stylesheet" href="../style.css" />
   </head>
   <body>
-    <header class="site-header home-header">
+    <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="index.html"><img src="../images/favicon.png" alt="" />Uair</a>
-        <nav class="site-nav">
-          <a href="../help.html" hreflang="en">Ayuda (en inglés)</a>
-          <a href="../support.html" hreflang="en">Soporte (en inglés)</a>
-          <a href="../privacy.html" hreflang="en">Política de privacidad (en inglés)</a>
+        <a class="brand" href="index.html"
+          ><img src="../images/favicon.png" alt="" /><span class="brand-name">Uair</span></a
+        >
+        <nav class="site-nav" aria-label="Sitio">
+          <a href="../help.html" hreflang="en"
+            >Ayuda <span class="mark" aria-hidden="true">(EN)</span><span class="visually-hidden"> (en inglés)</span></a
+          >
+          <a href="../support.html" hreflang="en"
+            >Soporte <span class="mark" aria-hidden="true">(EN)</span
+            ><span class="visually-hidden"> (en inglés)</span></a
+          >
+          <a href="../privacy.html" hreflang="en"
+            >Privacidad <span class="mark" aria-hidden="true">(EN)</span
+            ><span class="visually-hidden"> (en inglés)</span></a
+          >
         </nav>
       </div>
     </header>
     <main>
       <div class="wrap hero">
-        <img class="hero-icon" src="../images/icon-512.png" alt="" />
-        <h1>Uair</h1>
-        <p class="subtitle">Registro de tiempo</p>
-        <p class="lead">
-          Comparte un reporte de horas que tu cliente pueda revisar. Tus datos se quedan en tu Mac. Prueba gratis por 14
-          días y después paga una sola vez, sin suscripción.
-        </p>
-        <div class="actions">
-          <a class="button primary" href="https://apps.apple.com/app/id6817357562">Descárgalo en el Mac App Store</a>
+        <div>
+          <p class="subtitle"><strong>Uair</strong> · Registro de tiempo</p>
+          <h1>Comparte un reporte de horas que tu cliente pueda revisar</h1>
+          <p class="lead">
+            Tus datos se quedan en tu Mac. Prueba gratis por 14 días y después paga una sola vez, sin suscripción.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="https://apps.apple.com/app/id6817357562">Descárgalo en el Mac App Store</a>
+          </div>
+          <p class="phone-note">Uair es una app para Mac. El botón de arriba abre su página en el App Store.</p>
+          <p class="note">Chip de Apple · macOS 13 o posterior</p>
+          <p class="note pronunciation">Uair se pronuncia “áuer”.</p>
         </div>
-        <ul class="facts">
-          <li>macOS 13 o posterior</li>
-          <li>Prueba gratuita de 14 días</li>
-          <li>Un solo pago, sin suscripción</li>
-          <li>12 idiomas</li>
-        </ul>
-        <p class="note pronunciation">Uair se pronuncia “áuer”.</p>
+        <img class="hero-icon" src="../images/icon-512.png" width="224" height="224" alt="" />
       </div>
-      <section class="wrap">
-        <p class="intro">
-          Prepara un reporte de horas que tu cliente pueda revisar, con las actividades, las tarifas y los códigos de
-          proyecto que respaldan cada cobro. Adjunta el PDF a la factura o consulta en Excel cómo se calcula cada total.
+      <section class="wrap" aria-label="Registro de tiempo">
+        <ul class="cards">
+          <li class="track">
+            <h2>Registra horas por cliente con un clic</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <path class="track" d="M0 24L288 24" />
+              <rect class="tone" x="0" y="8" width="204" height="32" rx="4" />
+              <path class="now" d="M212 2L212 46" />
+            </svg>
+          </li>
+          <li class="switch">
+            <h2>Cambia de tarea sin cambiar de ventana</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <rect class="pink" x="0" y="8" width="62" height="32" rx="4" />
+              <rect class="indigo" x="66" y="8" width="34" height="32" rx="4" />
+              <rect class="emerald" x="104" y="8" width="78" height="32" rx="4" />
+              <rect class="pink" x="186" y="8" width="28" height="32" rx="4" />
+              <rect class="sky" x="218" y="8" width="70" height="32" rx="4" />
+            </svg>
+          </li>
+          <li class="forgot">
+            <h2>Agrega al calendario las horas faltantes</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <rect class="tone" x="0" y="8" width="88" height="32" rx="4" />
+              <rect class="gap" x="93" y="9" width="86" height="30" rx="4" />
+              <path class="plus" d="M136 17L136 31" />
+              <path class="plus" d="M129 24L143 24" />
+              <rect class="tone" x="184" y="8" width="104" height="32" rx="4" />
+            </svg>
+          </li>
+          <li class="import">
+            <h2>Importa tu lista de proyectos de Excel</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <circle class="emerald" cx="4" cy="6" r="4" />
+              <path class="text" d="M18 6L100 6" />
+              <circle class="amber" cx="150" cy="6" r="4" />
+              <path class="text" d="M164 6L268 6" />
+              <circle class="purple" cx="4" cy="24" r="4" />
+              <path class="text" d="M18 24L78 24" />
+              <circle class="sky" cx="150" cy="24" r="4" />
+              <path class="text" d="M164 24L254 24" />
+              <circle class="pink" cx="4" cy="42" r="4" />
+              <path class="text" d="M18 42L116 42" />
+              <circle class="indigo" cx="150" cy="42" r="4" />
+              <path class="text" d="M164 42L232 42" />
+            </svg>
+          </li>
+          <li class="week">
+            <h2>Tu reporte semanal para el cliente</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <rect class="tone" x="0" y="16" width="36" height="30" rx="4" />
+              <path class="track" d="M0 47L36 47" />
+              <rect class="tone" x="42" y="8" width="36" height="38" rx="4" />
+              <path class="track" d="M42 47L78 47" />
+              <rect class="tone" x="84" y="22" width="36" height="24" rx="4" />
+              <path class="track" d="M84 47L120 47" />
+              <rect class="tone" x="126" y="4" width="36" height="42" rx="4" />
+              <path class="track" d="M126 47L162 47" />
+              <rect class="tone" x="168" y="13" width="36" height="33" rx="4" />
+              <path class="track" d="M168 47L204 47" />
+              <path class="track" d="M210 47L246 47" />
+              <path class="track" d="M252 47L288 47" />
+            </svg>
+          </li>
+          <li class="sheet">
+            <h2>O en hoja de cálculo, con los totales</h2>
+            <svg viewBox="0 0 288 48" aria-hidden="true">
+              <path class="text" d="M0 6L120 6" />
+              <path class="text" d="M176 6L206 6" />
+              <path class="text" d="M252 6L288 6" />
+              <path class="text" d="M0 20L92 20" />
+              <path class="text" d="M176 20L206 20" />
+              <path class="text" d="M252 20L288 20" />
+              <path class="rule" d="M0 31L288 31" />
+              <path class="sum" d="M0 42L58 42" />
+              <path class="sum" d="M244 42L288 42" />
+            </svg>
+          </li>
+        </ul>
+      </section>
+      <section class="wrap tracking">
+        <h2>Lleva el control desde la barra de menús</h2>
+        <p>
+          Inicia un cronómetro desde la barra de menús o fija los que usas con más frecuencia al minicronómetro
+          flotante. Si olvidaste registrarlo, agrega el tiempo directamente en el calendario. Arrastra una sesión para
+          moverla o ajustar su duración.
         </p>
-        <div class="grid">
-          <div class="card">
-            <h2>Aprovecha tu catálogo de proyectos</h2>
-            <p>
-              Trae nombres, códigos y tarifas por hora desde Excel o CSV. Revisa la vista previa antes de importar.
-              Separa el trabajo facturable del tiempo interno. Cuando actualices una tarifa, indica desde qué día se
-              aplica para que las sesiones anteriores conserven su tarifa.
-            </p>
-          </div>
-          <div class="card">
-            <h2>Lleva el control desde la barra de menús</h2>
-            <p>
-              Inicia un cronómetro desde la barra de menús o fija los que usas con más frecuencia al minicronómetro
-              flotante. Si olvidaste registrarlo, agrega el tiempo directamente en el calendario. Arrastra una sesión
-              para moverla o ajustar su duración.
-            </p>
-          </div>
-          <div class="card">
-            <h2>Comparte un reporte de horas</h2>
-            <p>
-              Escoge los proyectos y las fechas que quieres compartir. Envía un PDF con el resumen de horas e importes o
-              revisa en Excel el total por proyecto y el detalle diario. También puedes exportar a CSV o pegar las filas
-              en tu hoja de cálculo.
-            </p>
-          </div>
-          <div class="card">
-            <h2>Tu información se queda en tu Mac</h2>
-            <p>Uair funciona sin internet y hace respaldos diarios en tu Mac. No requiere una cuenta de Uair.</p>
-          </div>
-          <div class="card">
+        <figure>
+          <a href="../images/help/en-calendar.png">
+            <img
+              src="../images/help/en-calendar.png"
+              alt="La ventana de Uair: un cronómetro en marcha sobre la semana en el calendario"
+              width="1440"
+              height="900"
+              loading="lazy"
+            />
+          </a>
+        </figure>
+      </section>
+      <section class="wrap export">
+        <div>
+          <h2>Comparte un reporte de horas</h2>
+          <p>
+            Escoge los proyectos y las fechas que quieres compartir. Envía un PDF con el resumen de horas e importes o
+            revisa en Excel el total por proyecto y el detalle diario. También puedes exportar a CSV o pegar las filas
+            en tu hoja de cálculo.
+          </p>
+        </div>
+        <div class="sample">
+          <table>
+            <caption>
+              Ejemplo de hoja de horas ·
+              <span class="period">septiembre de 2026</span>
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Fecha</th>
+                <th scope="col">Proyecto / actividad</th>
+                <th scope="col" class="description">Descripción</th>
+                <th scope="col" class="hours">Horas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="date">28 sept</td>
+                <td lang="en">ALP-104 · Alpenblick <span class="process">Development</span></td>
+                <td class="description" lang="en">Checkout flow</td>
+                <td class="hours">2,57</td>
+              </tr>
+              <tr>
+                <td class="date">29 sept</td>
+                <td lang="en">ALP-104 · Alpenblick <span class="process">Design</span></td>
+                <td class="description" lang="en">Landing page mockups</td>
+                <td class="hours">3,13</td>
+              </tr>
+              <tr>
+                <td class="date">30 sept</td>
+                <td lang="en">ALP-104 · Alpenblick <span class="process">Testing</span></td>
+                <td class="description" lang="en">UAT support</td>
+                <td class="hours">0,73</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr class="total">
+                <th scope="row" colspan="2">Total</th>
+                <td class="description duration">6 h 26 min</td>
+                <td class="hours">6,43</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+      <section class="wrap pair">
+        <div>
+          <h2>Aprovecha tu catálogo de proyectos</h2>
+          <p>
+            Trae nombres, códigos y tarifas por hora desde Excel o CSV. Revisa la vista previa antes de importar. Separa
+            el trabajo facturable del tiempo interno. Cuando actualices una tarifa, indica desde qué día se aplica para
+            que las sesiones anteriores conserven su tarifa.
+          </p>
+        </div>
+        <div>
+          <h2>Tu información se queda en tu Mac</h2>
+          <p>Uair funciona sin internet y hace respaldos diarios en tu Mac. No requiere una cuenta de Uair.</p>
+          <p class="link-line"><a href="../privacy.html" hreflang="en">Política de privacidad (en inglés)</a></p>
+        </div>
+      </section>
+      <section class="wrap closing">
+        <div class="card">
+          <div>
             <h2>Úsalo gratis por 14 días</h2>
             <p>
               Registra y exporta horas durante la prueba. Al terminar, no se hace ningún cargo. Desbloquea el registro
@@ -97,11 +246,10 @@
               horas.
             </p>
           </div>
+          <div class="actions">
+            <a class="button primary" href="https://apps.apple.com/app/id6817357562">Descárgalo en el Mac App Store</a>
+          </div>
         </div>
-        <p class="note closing">
-          Está disponible en español, inglés, alemán, francés, portugués (Brasil y Portugal), italiano, neerlandés,
-          sueco, danés, noruego bokmål y polaco.
-        </p>
       </section>
     </main>
     <footer class="site-footer">

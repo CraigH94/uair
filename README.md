@@ -18,9 +18,11 @@ information or attach your data file or timesheets.
 
 The app's source code isn't here.
 
-The homepages are generated from the app's App Store listings, so they aren't edited here. Their screenshots, when
-there are any, are in `images/home/`: two JPEGs per language at 1440 px wide (`en-1.jpg`, `en-2.jpg`, …), the first two
-App Store frames.
+The homepages are generated from the app's App Store listings (the name, the promotional text, the screenshot captions
+and the description's sections), so they aren't edited here. Their window screenshot is Help's calendar, in the page's
+language where Help has it and English's elsewhere, and a sample timesheet set in HTML shows three rows of the app's demo
+data under the app's own column names in each language. `images/home/` holds the picture a shared link shows, one JPEG per
+language at 1440 px wide (`en-1.jpg`, …), the first App Store frame; a language without its own uses English's.
 
 The Help pages' screenshots are in `images/help/`: five PNGs per language (`en-`, `de-` and `fr-` with `timer`, `calendar`,
 `add-time`, `export` and `mini`), taken from demo data in the light theme at 1440 × 900.

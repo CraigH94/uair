@@ -15,10 +15,19 @@
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="index.html"><img src="images/favicon.png" alt="" />Uair</a>
+        <a class="brand" href="index.html"
+          ><img src="images/favicon.png" alt="" /><span class="brand-name">Uair</span></a
+        >
         <nav class="site-nav" aria-label="Website">
           <a href="help-de.html" aria-current="page">Hilfe</a>
-          <a href="support.html" lang="en">Support</a>
+          <a href="support.html" hreflang="en"
+            >Support <span class="mark" aria-hidden="true">(EN)</span
+            ><span class="visually-hidden"> (auf Englisch)</span></a
+          >
+          <a href="privacy.html" hreflang="en"
+            >Datenschutz <span class="mark" aria-hidden="true">(EN)</span
+            ><span class="visually-hidden"> (auf Englisch)</span></a
+          >
         </nav>
       </div>
     </header>
@@ -26,13 +35,13 @@
       <div class="page-head">
         <h1>Uair-Hilfe</h1>
       </div>
-      <nav aria-label="Sprachen">
-        <p>
-          <a href="help.html" lang="en" hreflang="en">English</a>
-          <a href="help-fr.html" lang="fr" hreflang="fr">Français</a>
-        </p>
+      <nav class="help-languages languages" aria-labelledby="languages-label">
+        <span id="languages-label">Sprachen</span>
+        <a href="help.html" lang="en" hreflang="en">English</a>
+        <a href="help-de.html" lang="de" hreflang="de" aria-current="page">Deutsch</a>
+        <a href="help-fr.html" lang="fr" hreflang="fr">Français</a>
       </nav>
-      <nav aria-labelledby="topics">
+      <nav class="toc" aria-labelledby="topics">
         <h2 id="topics">Themen</h2>
         <ul>
           <li><a href="#timers">Timer starten und zuordnen</a></li>
@@ -47,12 +56,12 @@
           <li><a href="#keyboard-zoom">Tastatur und Zoom nutzen</a></li>
         </ul>
       </nav>
-      <section class="page-head" id="timers">
+      <section class="help-section" id="timers">
         <h2>Timer starten und zuordnen</h2>
         <p>
-          Drücke <kbd>⌘N</kbd> oder klicke in der Seitenleiste auf + (<strong>Neuer Timer ⌘N</strong>). Der Timer läuft
-          sofort. Mit <kbd>⌘↩</kbd> stoppst du den laufenden Timer. Läuft keiner, startet das Kürzel den ausgewählten
-          Timer. Notizen kannst du unter <strong>Arbeitsbeschreibung</strong> eintragen.
+          Drücke <kbd>⌘N</kbd> oder klicke in der Seitenleiste auf + (<strong>Neuer Timer</strong> <kbd>⌘N</kbd>). Der
+          Timer läuft sofort. Mit <kbd>⌘↩</kbd> stoppst du den laufenden Timer. Läuft keiner, startet das Kürzel den
+          ausgewählten Timer. Notizen kannst du unter <strong>Arbeitsbeschreibung</strong> eintragen.
         </p>
         <p>
           Wähle <strong>Timer</strong> → <strong>Zuordnen…</strong> (<kbd>⌘I</kbd>). Wähle oder tippe ein
@@ -61,17 +70,18 @@
           Tätigkeit an.
         </p>
         <figure>
-          <img
-            src="images/help/de-timer.png"
-            width="1440"
-            height="900"
-            loading="lazy"
-            alt="Das ganze Fenster mit laufendem Timer: Uhr und Stoppen-Taste über den Einträgen der Woche in der Liste."
-          />
+          <a href="images/help/de-timer.png"
+            ><img
+              src="images/help/de-timer.png"
+              width="1440"
+              height="900"
+              loading="lazy"
+              alt="Das ganze Fenster mit laufendem Timer: Uhr und Stoppen-Taste über den Einträgen der Woche in der Liste."
+          /></a>
           <figcaption>Ein laufender Timer, darunter die Einträge der Woche.</figcaption>
         </figure>
       </section>
-      <section class="page-head" id="entries">
+      <section class="help-section" id="entries">
         <h2>Zeiten in Liste oder Kalender prüfen</h2>
         <p>
           In der <strong>Liste</strong> siehst du die Einträge nach Tagen. Klicke auf einen Eintrag, um seine
@@ -84,17 +94,18 @@
           die Summe, um die Zeit pro Projekt zu sehen.
         </p>
         <figure>
-          <img
-            src="images/help/de-calendar.png"
-            width="1440"
-            height="900"
-            loading="lazy"
-            alt="Die Wochenansicht des Kalenders, jeder Zeitabschnitt als farbiger Block in der Spalte seines Tages."
-          />
+          <a href="images/help/de-calendar.png"
+            ><img
+              src="images/help/de-calendar.png"
+              width="1440"
+              height="900"
+              loading="lazy"
+              alt="Die Wochenansicht des Kalenders, jeder Zeitabschnitt als farbiger Block in der Spalte seines Tages."
+          /></a>
           <figcaption>Kalender, Woche: Jeder Zeitabschnitt ist ein Block.</figcaption>
         </figure>
       </section>
-      <section class="page-head" id="edit-time">
+      <section class="help-section" id="edit-time">
         <h2>Zeiten nachtragen oder korrigieren</h2>
         <p>
           Wähle <strong>Timer</strong> → <strong>Zeit nachtragen…</strong>, oder klicke oder ziehe in einen freien
@@ -116,17 +127,18 @@
           Mit <kbd>⌘Z</kbd> widerrufst du eine Korrektur oder einen Nachtrag.
         </p>
         <figure>
-          <img
-            src="images/help/de-add-time.png"
-            width="1440"
-            height="900"
-            loading="lazy"
-            alt="Die Karte «Zeit nachtragen» mit Timer, Projekt, Tätigkeit, Tag, Beginn, Ende und Arbeitsbeschreibung über der Liste."
-          />
+          <a href="images/help/de-add-time.png"
+            ><img
+              src="images/help/de-add-time.png"
+              width="1440"
+              height="900"
+              loading="lazy"
+              alt="Die Karte «Zeit nachtragen» mit Timer, Projekt, Tätigkeit, Tag, Beginn, Ende und Arbeitsbeschreibung über der Liste."
+          /></a>
           <figcaption>Die Karte «Zeit nachtragen», geöffnet über das ＋ an der Tagesüberschrift.</figcaption>
         </figure>
       </section>
-      <section class="page-head" id="mini-timer">
+      <section class="help-section" id="mini-timer">
         <h2>Mini-Timer nutzen und Timer anheften</h2>
         <p>
           Wähle <strong>Darstellung</strong> → <strong>Mini-Timer</strong> (<kbd>⇧⌘M</kbd>), um den Timer über anderen
@@ -138,17 +150,18 @@
           Namen, um ihn im Hauptfenster zu öffnen.
         </p>
         <figure>
-          <img
-            src="images/help/de-mini.png"
-            width="260"
-            height="132"
-            loading="lazy"
-            alt="Der Mini-Timer mit drei angehefteten Timern, je eine Zeile; der laufende hat eine Stopp-Taste."
-          />
+          <a href="images/help/de-mini.png"
+            ><img
+              src="images/help/de-mini.png"
+              width="260"
+              height="132"
+              loading="lazy"
+              alt="Der Mini-Timer mit drei angehefteten Timern, je eine Zeile; der laufende hat eine Stopp-Taste."
+          /></a>
           <figcaption>Der Mini-Timer mit drei angehefteten Timern.</figcaption>
         </figure>
       </section>
-      <section class="page-head" id="away">
+      <section class="help-section" id="away">
         <h2>Mac verlassen oder sperren</h2>
         <p>
           Wenn Uair nach deiner Abwesenheit fragt, wähle <strong>Behalten</strong> oder stoppe den Timer zum Beginn der
@@ -162,7 +175,7 @@
           <strong>Timer fortsetzen</strong>, um weiterzumachen.
         </p>
       </section>
-      <section class="page-head" id="export">
+      <section class="help-section" id="export">
         <h2>Stundenzettel exportieren</h2>
         <p>
           Wähle <strong>Ablage</strong> → <strong>Stundenzettel exportieren…</strong> (<kbd>⌘E</kbd>). Lege den Zeitraum
@@ -176,17 +189,18 @@
           Zeit enthalten ist.
         </p>
         <figure>
-          <img
-            src="images/help/de-export.png"
-            width="1440"
-            height="900"
-            loading="lazy"
-            alt="Der Dialog «Stundenzettel exportieren» mit Zeitraum, Projekten, Format sowie den Tasten «Kopieren» und «Exportieren…»."
-          />
+          <a href="images/help/de-export.png"
+            ><img
+              src="images/help/de-export.png"
+              width="1440"
+              height="900"
+              loading="lazy"
+              alt="Der Dialog «Stundenzettel exportieren» mit Zeitraum, Projekten, Format sowie den Tasten «Kopieren» und «Exportieren…»."
+          /></a>
           <figcaption>Der Dialog «Stundenzettel exportieren».</figcaption>
         </figure>
       </section>
-      <section class="page-head" id="import">
+      <section class="help-section" id="import">
         <h2>Projekte und Tätigkeiten importieren</h2>
         <p>
           Wähle <strong>Ablage</strong> → <strong>Projekte &amp; Tätigkeiten importieren…</strong> und dann
@@ -199,7 +213,7 @@
           <strong>Projekte</strong>. Mit <kbd>⌘Z</kbd> widerrufst du den gesamten Import.
         </p>
       </section>
-      <section class="page-head" id="backups">
+      <section class="help-section" id="backups">
         <h2>Daten wiederherstellen</h2>
         <p>
           Uair speichert tägliche Backups auf deinem Mac. Gehe zu <strong>Einstellungen</strong> →
@@ -212,7 +226,7 @@
           du die Wiederherstellung.
         </p>
       </section>
-      <section class="page-head" id="trial">
+      <section class="help-section" id="trial">
         <h2>Testphase starten oder Uair freischalten</h2>
         <p>
           Öffne <strong>Einstellungen</strong> → <strong>Kauf</strong> und wähle <strong>Testphase starten</strong>, um
@@ -224,7 +238,7 @@
           Store an und wähle im selben Tab <strong>Käufe wiederherstellen</strong>.
         </p>
       </section>
-      <section class="page-head" id="keyboard-zoom">
+      <section class="help-section" id="keyboard-zoom">
         <h2>Tastatur und Zoom nutzen</h2>
         <p>
           Mit <kbd>Tab</kbd> gelangst du in die Seitenleiste, mit <kbd>↑</kbd> und <kbd>↓</kbd> wechselst du zwischen
@@ -240,18 +254,18 @@
           Der Mini-Timer bleibt bei 100 %.
         </p>
       </section>
-      <section>
+      <section class="help-section">
         <h2>Brauchst du weitere Hilfe?</h2>
-        <p><a href="support.html" hreflang="en">Zum Uair-Support</a></p>
+        <p class="link-line"><a href="support.html" hreflang="en">Zum Uair-Support</a></p>
       </section>
     </main>
     <footer class="site-footer">
       <div class="wrap">
         <span>© 2026 Uair</span>
         <nav aria-label="Fußzeile">
-          <a href="help-de.html">Hilfe</a>
-          <a href="support.html" lang="en">Support</a>
-          <a href="privacy.html">Datenschutz</a>
+          <a href="help-de.html" aria-current="page">Hilfe</a>
+          <a href="support.html" hreflang="en">Support (auf Englisch)</a>
+          <a href="privacy.html" hreflang="en">Datenschutzerklärung (auf Englisch)</a>
         </nav>
       </div>
     </footer>

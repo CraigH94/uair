@@ -15,10 +15,13 @@
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="index.html"><img src="images/favicon.png" alt="" />Uair</a>
+        <a class="brand" href="index.html"
+          ><img src="images/favicon.png" alt="" /><span class="brand-name">Uair</span></a
+        >
         <nav class="site-nav" aria-label="Site">
           <a href="help.html" aria-current="page">Help</a>
-          <a href="support.html" lang="en">Support</a>
+          <a href="support.html">Support</a>
+          <a href="privacy.html">Privacy</a>
         </nav>
       </div>
     </header>
@@ -26,13 +29,13 @@
       <div class="page-head">
         <h1>Uair Help</h1>
       </div>
-      <nav aria-label="Languages">
-        <p>
-          <a href="help-de.html" lang="de" hreflang="de">Deutsch</a>
-          <a href="help-fr.html" lang="fr" hreflang="fr">Français</a>
-        </p>
+      <nav class="help-languages languages" aria-labelledby="languages-label">
+        <span id="languages-label">Languages</span>
+        <a href="help.html" lang="en" hreflang="en" aria-current="page">English</a>
+        <a href="help-de.html" lang="de" hreflang="de">Deutsch</a>
+        <a href="help-fr.html" lang="fr" hreflang="fr">Français</a>
       </nav>
-      <nav aria-labelledby="topics">
+      <nav class="toc" aria-labelledby="topics">
         <h2 id="topics">Topics</h2>
         <ul>
           <li><a href="#timers">Start and file a timer</a></li>
@@ -47,12 +50,12 @@
           <li><a href="#keyboard-zoom">Use the keyboard and zoom</a></li>
         </ul>
       </nav>
-      <section class="page-head" id="timers">
+      <section class="help-section" id="timers">
         <h2>Start and file a timer</h2>
         <p>
-          Press <kbd>⌘N</kbd> or click + (<strong>New timer ⌘N</strong>) in the sidebar. The timer starts right away.
-          Press <kbd>⌘↩</kbd> to stop the running timer, or start the selected one if none is running. Add notes in
-          <strong>Work description</strong>.
+          Press <kbd>⌘N</kbd> or click + (<strong>New timer</strong> <kbd>⌘N</kbd>) in the sidebar. The timer starts
+          right away. Press <kbd>⌘↩</kbd> to stop the running timer, or start the selected one if none is running. Add
+          notes in <strong>Work description</strong>.
         </p>
         <p>
           Choose <strong>Timer</strong> → <strong>File under…</strong> (<kbd>⌘I</kbd>). Pick or type a
@@ -60,17 +63,18 @@
           name that matches nothing creates a new project or process.
         </p>
         <figure>
-          <img
-            src="images/help/en-timer.png"
-            width="1440"
-            height="900"
-            loading="lazy"
-            alt="The full window with a timer running: its clock and Stop button above the week’s entries in the list."
-          />
+          <a href="images/help/en-timer.png"
+            ><img
+              src="images/help/en-timer.png"
+              width="1440"
+              height="900"
+              loading="lazy"
+              alt="The full window with a timer running: its clock and Stop button above the week’s entries in the list."
+          /></a>
           <figcaption>A running timer, with the week’s entries below it.</figcaption>
         </figure>
       </section>
-      <section class="page-head" id="entries">
+      <section class="help-section" id="entries">
         <h2>Review time in the list or calendar</h2>
         <p>
           Use <strong>List</strong> to read entries by day. Click an entry to see its sessions. Use
@@ -81,17 +85,18 @@
           › to step through periods. Click the total to see time per project.
         </p>
         <figure>
-          <img
-            src="images/help/en-calendar.png"
-            width="1440"
-            height="900"
-            loading="lazy"
-            alt="The Calendar’s week view, with each session as a coloured block in its day’s column."
-          />
+          <a href="images/help/en-calendar.png"
+            ><img
+              src="images/help/en-calendar.png"
+              width="1440"
+              height="900"
+              loading="lazy"
+              alt="The Calendar’s week view, with each session as a coloured block in its day’s column."
+          /></a>
           <figcaption>Calendar, Week: each session is a block.</figcaption>
         </figure>
       </section>
-      <section class="page-head" id="edit-time">
+      <section class="help-section" id="edit-time">
         <h2>Add or correct time</h2>
         <p>
           To record time you missed, choose <strong>Timer</strong> → <strong>Add time…</strong>, or click or drag in an
@@ -111,17 +116,18 @@
           <strong>Paste</strong>. Press <kbd>⌘Z</kbd> to undo an edit or an addition.
         </p>
         <figure>
-          <img
-            src="images/help/en-add-time.png"
-            width="1440"
-            height="900"
-            loading="lazy"
-            alt="The Add time card, with Timer, Project, Process, Day, Start, End and Work description, over the list."
-          />
+          <a href="images/help/en-add-time.png"
+            ><img
+              src="images/help/en-add-time.png"
+              width="1440"
+              height="900"
+              loading="lazy"
+              alt="The Add time card, with Timer, Project, Process, Day, Start, End and Work description, over the list."
+          /></a>
           <figcaption>The Add time card, opened from the ＋ on a day’s heading.</figcaption>
         </figure>
       </section>
-      <section class="page-head" id="mini-timer">
+      <section class="help-section" id="mini-timer">
         <h2>Use the mini timer and pins</h2>
         <p>
           Choose <strong>View</strong> → <strong>Mini timer</strong> (<kbd>⇧⌘M</kbd>) to keep the clock above other
@@ -132,17 +138,18 @@
           timer, drag a pin by its ≡ handle to reorder it, or click its name to open the full window on that timer.
         </p>
         <figure>
-          <img
-            src="images/help/en-mini.png"
-            width="260"
-            height="132"
-            loading="lazy"
-            alt="The mini timer with three pinned timers, one row each; the running one has a Stop button."
-          />
+          <a href="images/help/en-mini.png"
+            ><img
+              src="images/help/en-mini.png"
+              width="260"
+              height="132"
+              loading="lazy"
+              alt="The mini timer with three pinned timers, one row each; the running one has a Stop button."
+          /></a>
           <figcaption>The mini timer with three pins.</figcaption>
         </figure>
       </section>
-      <section class="page-head" id="away">
+      <section class="help-section" id="away">
         <h2>Leave your Mac or lock the screen</h2>
         <p>
           When Uair asks about time away, choose <strong>Keep</strong> to keep it or use
@@ -156,7 +163,7 @@
           carry on.
         </p>
       </section>
-      <section class="page-head" id="export">
+      <section class="help-section" id="export">
         <h2>Export a timesheet</h2>
         <p>
           Choose <strong>File</strong> → <strong>Export timesheet…</strong> (<kbd>⌘E</kbd>). Set the dates and tick the
@@ -170,17 +177,18 @@
           current session.
         </p>
         <figure>
-          <img
-            src="images/help/en-export.png"
-            width="1440"
-            height="900"
-            loading="lazy"
-            alt="The Export timesheet dialog, with the range, the projects, the format and the Copy and Export… buttons."
-          />
+          <a href="images/help/en-export.png"
+            ><img
+              src="images/help/en-export.png"
+              width="1440"
+              height="900"
+              loading="lazy"
+              alt="The Export timesheet dialog, with the range, the projects, the format and the Copy and Export… buttons."
+          /></a>
           <figcaption>The Export timesheet dialog.</figcaption>
         </figure>
       </section>
-      <section class="page-head" id="import">
+      <section class="help-section" id="import">
         <h2>Import projects and processes</h2>
         <p>
           Choose <strong>File</strong> → <strong>Import projects &amp; processes…</strong>, then
@@ -193,7 +201,7 @@
           the whole import.
         </p>
       </section>
-      <section class="page-head" id="backups">
+      <section class="help-section" id="backups">
         <h2>Restore your data</h2>
         <p>
           Uair keeps daily backups on your Mac. In <strong>Settings</strong> → <strong>Data</strong>, find
@@ -206,7 +214,7 @@
           restore.
         </p>
       </section>
-      <section class="page-head" id="trial">
+      <section class="help-section" id="trial">
         <h2>Start the trial or unlock Uair</h2>
         <p>
           Open <strong>Settings</strong> → <strong>Purchase</strong> and choose <strong>Start free trial</strong> for 14
@@ -218,7 +226,7 @@
           the same tab.
         </p>
       </section>
-      <section class="page-head" id="keyboard-zoom">
+      <section class="help-section" id="keyboard-zoom">
         <h2>Use the keyboard and zoom</h2>
         <p>
           Press <kbd>Tab</kbd> to move into the sidebar, then <kbd>↑</kbd> and <kbd>↓</kbd> to move between rows.
@@ -233,18 +241,18 @@
           timer stays at 100 %.
         </p>
       </section>
-      <section>
+      <section class="help-section">
         <h2>Need more help?</h2>
-        <p><a href="support.html" hreflang="en">Visit Uair Support</a></p>
+        <p class="link-line"><a href="support.html" hreflang="en">Visit Uair Support</a></p>
       </section>
     </main>
     <footer class="site-footer">
       <div class="wrap">
         <span>© 2026 Uair</span>
         <nav aria-label="Footer">
-          <a href="help.html">Help</a>
-          <a href="support.html" lang="en">Support</a>
-          <a href="privacy.html">Privacy</a>
+          <a href="help.html" aria-current="page">Help</a>
+          <a href="support.html">Support</a>
+          <a href="privacy.html">Privacy Policy</a>
         </nav>
       </div>
     </footer>
